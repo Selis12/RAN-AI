@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Siap UAS PAI • Hukum Islam, Munakahat, Mawaris & Qanun Aceh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald-deep: #042f2e;
+    --emerald: #065f46;
+    --emerald-light: #10b981;
+    --gold: #eab308;
+    --gold-bright: #fde047;
+    --gold-soft: rgba(234, 179, 8, 0.16);
+    --cream: #fefce8;
+    --bg-main: #070b19;
+    --bg-card: rgba(15, 23, 42, 0.88);
+    --bg-card-solid: #0f172a;
+    --bg-input: #080d1c;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-gold: rgba(234, 179, 8, 0.35);
+    --border-subtle: rgba(148, 163, 184, 0.18);
+    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --radius: 18px;
+  }
+
+  [data-theme="light"] {
+    --bg-main: #fbf8f1;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --bg-card-solid: #ffffff;
+    --bg-input: #f8f5ec;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border-gold: rgba(180, 130, 14, 0.4);
+    --border-subtle: rgba(6, 95, 70, 0.15);
+    --shadow-card: 0 10px 25px rgba(6, 78, 59, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 84px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Pola Arabesque tipis pada latar belakang */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23eab308' stroke-width='1.2'%3E%3Cpath d='M40 0 L52 28 L80 40 L52 52 L40 80 L28 52 L0 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M12 12 L68 12 L68 68 L12 68 Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .ar {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 1.7;
+  }
+
+  /* ================= HERO DESERT NIGHT & CARAVAN ================= */
+  .hero-desert {
+    position: relative;
+    background: linear-gradient(180deg, #060919 0%, #17153b 38%, #3b1d54 68%, #9a4e26 88%, #d97706 100%);
+    padding: 18px 16px 108px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 2px solid var(--gold);
+    z-index: 2;
+  }
+
+  .top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 820px;
+    margin: 0 auto 8px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .pill-badge {
+    background: rgba(6, 78, 59, 0.72);
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    color: #fef08a;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(6px);
+  }
+
+  .icon-btn-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(253, 224, 71, 0.4);
+    color: #fef08a;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+
+  /* Bintang berkelip */
+  .stars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .star {
+    position: absolute;
+    background: #fffbeb;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) infinite ease-in-out var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 8px #fde047; }
+  }
+
+  /* Kaligrafi ALLAH & MUHAMMAD SAW */
+  .calligraphy-box {
+    position: relative;
+    z-index: 5;
+    margin: 4px auto 6px;
+  }
+  .allah-calligraphy {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: clamp(3.3rem, 11vw, 4.8rem);
+    font-weight: 700;
+    color: #fde047;
+    line-height: 1.15;
+    text-shadow: 0 0 18px rgba(253, 224, 71, 0.65), 0 0 38px rgba(234, 179, 8, 0.45), 0 4px 10px rgba(0,0,0,0.7);
+    animation: goldPulse 4s infinite ease-in-out;
+  }
+  @keyframes goldPulse {
+    0%, 100% { text-shadow: 0 0 16px rgba(253, 224, 71, 0.55), 0 0 32px rgba(234, 179, 8, 0.35), 0 4px 10px rgba(0,0,0,0.7); }
+    50% { text-shadow: 0 0 26px rgba(253, 224, 71, 0.9), 0 0 52px rgba(234, 179, 8, 0.65), 0 4px 10px rgba(0,0,0,0.7); }
+  }
+  .muhammad-calligraphy {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: clamp(1.9rem, 6.5vw, 2.6rem);
+    font-weight: 700;
+    color: #fef9c3;
+    line-height: 1.25;
+    margin-top: -4px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+  }
+  .salawat-sub {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: clamp(1.1rem, 4vw, 1.35rem);
+    color: #fde68a;
+    letter-spacing: 0.5px;
+    margin-top: -2px;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 8px;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+  .hero-desc {
+    font-size: 0.82rem;
+    color: #fef3c7;
+    opacity: 0.92;
+    margin-top: 3px;
+  }
+
+  /* Siluet Masjid & Bukit Pasir + Unta Berjalan */
+  .desert-scene {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 105px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .mosque-svg {
+    position: absolute;
+    bottom: 16px;
+    right: 6%;
+    width: 155px;
+    height: 82px;
+    opacity: 0.88;
+  }
+  .dunes-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 56px;
+  }
+  .caravan-track {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    width: 240px;
+    animation: walkCaravan 24s linear infinite;
+    z-index: 6;
+  }
+  @keyframes walkCaravan {
+    0% { transform: translateX(-250px); }
+    100% { transform: translateX(105vw); }
+  }
+  .camel-bob {
+    animation: camelStep 1.1s infinite ease-in-out;
+    transform-origin: bottom center;
+  }
+  .camel-bob:nth-child(2) { animation-delay: 0.35s; }
+  .camel-bob:nth-child(3) { animation-delay: 0.7s; }
+  @keyframes camelStep {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-2.5px) rotate(-1.2deg); }
+  }
+
+  /* ================= LAYOUT & CARDS ================= */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .section-view { display: none; animation: slideUp 0.28s ease; }
+  .section-view.active { display: block; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ornamen sudut arabesque tipis */
+  .card::after {
+    content: "۞";
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 1.15rem;
+    color: var(--gold);
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  .bismillah-banner {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.85), rgba(4, 47, 46, 0.95));
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    color: #fefce8;
+  }
+  .bismillah-ar {
+    font-family: 'Amiri', serif;
+    font-size: 1.75rem;
+    color: #fde047;
+    margin-bottom: 4px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .bab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .bab-card:hover, .bab-card:active {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(234, 179, 8, 0.16);
+  }
+  .bab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .bab-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-deep));
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald-light), var(--gold));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* Quick Action Buttons */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-emerald {
+    background: linear-gradient(135deg, #059669, #064e3b);
+    color: #fff;
+    border: 1px solid rgba(253, 224, 71, 0.35);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #facc15, #ca8a04);
+    color: #1e1b08;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-gold);
+    color: var(--text-main);
+  }
+
+  /* Tabs / Chips */
+  .chips-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .chips-row::-webkit-scrollbar { display: none; }
+  .chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip.active {
+    background: linear-gradient(135deg, #065f46, #042f2e);
+    color: #fde047;
+    border-color: var(--gold);
+  }
+
+  /* Search Input */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border-radius: 14px;
+    border: 1px solid var(--border-gold);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-wrap span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.75;
+  }
+
+  /* Materi Accordion & Highlights */
+  .acc-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .acc-head {
+    padding: 15px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .acc-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.91rem;
+    line-height: 1.65;
+  }
+  .acc-item.open .acc-body { display: block; padding-top: 14px; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); color: var(--gold); }
+
+  .gold-highlight {
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .term-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6, 95, 70, 0.22);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin: 2px 0;
+    font-size: 0.85rem;
+  }
+  .term-pill .ar {
+    font-size: 1.15rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .bookmark-btn {
+    background: none;
+    border: 1px solid var(--border-gold);
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .bookmark-btn.saved {
+    background: var(--gold);
+    color: #1e1b08;
+    font-weight: 700;
+  }
+
+  /* Flashcard 3D Flip */
+  .fc-stage {
+    perspective: 1100px;
+    margin: 14px 0;
+  }
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    min-height: 270px;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .fc-inner.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(155deg, #064e3b 0%, #0f172a 100%);
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #f8fafc;
+    box-shadow: var(--shadow-card);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, #1e1b4b 0%, #042f2e 100%);
+  }
+
+  /* Quiz Options */
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 13px 15px;
+    border-radius: 13px;
+    margin-bottom: 9px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .quiz-opt:hover { border-color: var(--gold); }
+  .quiz-opt.correct {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: #10b981;
+    font-weight: 700;
+  }
+  .quiz-opt.wrong {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #ef4444;
+  }
+
+  /* Essay & Simulation */
+  .essay-textarea {
+    width: 100%;
+    min-height: 100px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 10px 0;
+    resize: vertical;
+  }
+  .essay-textarea:focus { outline: none; border-color: var(--gold); }
+  .framework-box {
+    display: none;
+    background: rgba(6, 95, 70, 0.18);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .framework-box.show { display: block; }
+
+  /* Mawaris Calculator */
+  .form-group { margin-bottom: 11px; }
+  .form-group label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; color: var(--text-muted); }
+  .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-gold);
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-size: 0.92rem;
+  }
+  .step-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-subtle);
+    font-size: 0.88rem;
+  }
+
+  /* Fullscreen Cheat Sheet Modal */
+  .cheatsheet-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg-main);
+    z-index: 100;
+    overflow-y: auto;
+    padding: 18px;
+  }
+  .cheatsheet-overlay.active { display: block; }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(7, 11, 25, 0.96);
+    border-top: 1px solid var(--border-gold);
+    display: flex;
+    justify-content: space-around;
+    padding: 7px 4px 9px;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  [data-theme="light"] .bottom-nav {
+    background: rgba(255, 253, 247, 0.96);
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+    padding: 3px 0;
+  }
+  .nav-btn .ico { font-size: 1.18rem; }
+  .nav-btn.active { color: var(--gold); }
+  [data-theme="light"] .nav-btn.active { color: var(--emerald); }
+
+  h2.sec-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  [data-theme="light"] h2.sec-title { color: var(--emerald); }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ================= HEADER HERO DESERT NIGHT ================= -->
+<header class="hero-desert">
+  <div class="stars-layer" id="starsLayer"></div>
+
+  <div class="top-controls">
+    <span class="pill-badge">🌙 SIAP UAS PAI • 5 SOAL URAIAN</span>
+    <div class="icon-btn-group">
+      <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="Suara Klik Lembut">🔇</button>
+      <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Mode Terang / Malam">☀️</button>
+    </div>
+  </div>
+
+  <div class="calligraphy-box">
+    <div class="allah-calligraphy ar" aria-label="Allah">ٱللَّٰه</div>
+    <div class="muhammad-calligraphy ar" aria-label="Muhammad">مُحَمَّدٌ ﷺ</div>
+    <div class="salawat-sub ar">صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ</div>
+    <h1 class="hero-title">PENDIDIKAN AGAMA ISLAM</h1>
+    <p class="hero-desc">Sumber Hukum • Munakahat • Mawaris • Qanun Aceh</p>
+  </div>
+
+  <!-- Siluet Masjid, Bukit Pasir & Rombongan Unta Berjalan -->
+  <div class="desert-scene">
+    <!-- Siluet Masjid & Bulan Sabit -->
+    <svg class="mosque-svg" viewBox="0 0 220 120" fill="#060919">
+      <!-- Bulan sabit di atas menara -->
+      <path d="M188 10 A8 8 0 1 0 196 20 A6.5 6.5 0 1 1 188 10 Z" fill="#fde047"/>
+      <!-- Menara Kanan -->
+      <rect x="184" y="28" width="12" height="75"/>
+      <path d="M182 28 Q190 14 198 28 Z"/>
+      <!-- Menara Kiri -->
+      <rect x="34" y="38" width="10" height="65"/>
+      <path d="M32 38 Q39 25 46 38 Z"/>
+      <!-- Kubah Utama -->
+      <path d="M72 68 C72 34, 152 34, 152 68 Z"/>
+      <circle cx="112" cy="31" r="3" fill="#fde047"/>
+      <!-- Kubah Samping -->
+      <path d="M48 75 C48 56, 76 56, 76 75 Z"/>
+      <path d="M148 75 C148 56, 176 56, 176 75 Z"/>
+      <!-- Badan Masjid -->
+      <rect x="44" y="72" width="140" height="35"/>
+    </svg>
+
+    <!-- Rombongan Unta Berjalan (Loop) -->
+    <div class="caravan-track">
+      <svg viewBox="0 0 260 65" width="240" height="60" fill="#090d16">
+        <!-- Unta 1 -->
+        <g class="camel-bob" transform="translate(10, 8)">
+          <path d="M12 36 L12 52 L16 52 L16 38 L24 38 L24 52 L28 52 L28 36 C33 34 36 28 36 22 C36 16 31 12 26 12 C22 12 20 17 17 17 C14 17 12 14 9 16 C6 18 6 24 3 24 L0 22 L-1 26 C2 29 6 29 9 27 L10 34 Z"/>
+        </g>
+        <!-- Unta 2 -->
+        <g class="camel-bob" transform="translate(85, 11) scale(0.92)">
+          <path d="M12 36 L12 52 L16 52 L16 38 L24 38 L24 52 L28 52 L28 36 C33 34 36 28 36 22 C36 16 31 12 26 12 C22 12 20 17 17 17 C14 17 12 14 9 16 C6 18 6 24 3 24 L0 22 L-1 26 C2 29 6 29 9 27 L10 34 Z"/>
+        </g>
+        <!-- Unta 3 -->
+        <g class="camel-bob" transform="translate(155, 9) scale(0.96)">
+          <path d="M12 36 L12 52 L16 52 L16 38 L24 38 L24 52 L28 52 L28 36 C33 34 36 28 36 22 C36 16 31 12 26 12 C22 12 20 17 17 17 C14 17 12 14 9 16 C6 18 6 24 3 24 L0 22 L-1 26 C2 29 6 29 9 27 L10 34 Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bukit Pasir Berlapis -->
+    <svg class="dunes-svg" viewBox="0 0 1200 100" preserveAspectRatio="none">
+      <path d="M0 45 Q280 5 600 45 T1200 35 L1200 100 L0 100 Z" fill="#18122b" opacity="0.85"/>
+      <path d="M0 62 Q360 95 740 52 T1200 65 L1200 100 L0 100 Z" fill="#070b19"/>
+    </svg>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. BERANDA ==================== -->
+  <section id="view-beranda" class="section-view active">
+    <div class="bismillah-banner">
+      <div class="bismillah-ar ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div style="font-size:0.85rem; opacity:0.9;">Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</div>
+    </div>
+
+    <!-- Motivasi Menuntut Ilmu -->
+    <div class="card">
+      <div style="font-size:0.75rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px;">✨ Motivasi Menuntut Ilmu (QS. Al-Mujadilah: 11)</div>
+      <div class="ar" style="font-size:1.45rem; color:var(--gold); text-align:right; margin-bottom:6px;">
+        يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ
+      </div>
+      <p style="font-size:0.88rem; font-style:italic; color:var(--text-muted);">
+        "Niscaya Allah akan mengangkat (derajat) orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat."
+      </p>
+    </div>
+
+    <!-- Hitung Mundur & Target UAS -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div style="font-size:0.75rem; color:var(--gold); font-weight:700;">🎯 TARGET UAS PAI (5 SOAL URAIAN)</div>
+          <div style="font-size:1.05rem; font-weight:800; margin-top:2px;" id="uasCountdownText">Fokus Uraian Deskriptif-Analitis</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="date" id="uasDateInput" class="form-control" style="padding:6px 10px; font-size:0.8rem;" onchange="saveUasDate()">
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="btn btn-gold" onclick="openCheatSheet()">⚡ Contekan 10 Menit</button>
+        <button class="btn btn-emerald" onclick="goTab('uraian'); startSimulasiUAS();">⏱️ Simulasi 5 Soal UAS</button>
+      </div>
+    </div>
+
+    <!-- Progres Belajar per Bab -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0 10px;">
+      <h2 class="sec-title" style="margin:0;">📊 Progres Belajar per Bab</h2>
+      <span style="font-size:0.8rem; color:var(--gold); font-weight:700;" id="totalProgressLabel">Total: 0%</span>
+    </div>
+    <div class="grid-2" id="babProgressGrid"></div>
+
+    <!-- Bookmark Tersimpan -->
+    <div class="card" style="margin-top:14px;">
+      <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:8px; color:var(--gold);">🔖 Poin Penting Ditandai (Bookmark)</h3>
+      <div id="bookmarkList" style="font-size:0.86rem; color:var(--text-muted);">Belum ada poin yang ditandai. Klik tombol "Tandai" pada ringkasan materi.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. RINGKASAN MATERI ==================== -->
+  <section id="view-materi" class="section-view">
+    <h2 class="sec-title">📖 Ringkasan Materi 4 Bab</h2>
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input type="text" id="materiSearch" placeholder="Cari istilah (misal: mujmal, sakinah, wasiat wajibah, jinayat)..." oninput="renderMateri()">
+    </div>
+    <div class="chips-row" id="materiChips">
+      <button class="chip active" onclick="filterMateriBab('all', this)">Semua Bab</button>
+      <button class="chip" onclick="filterMateriBab('1', this)">Bab 1: Sumber Hukum</button>
+      <button class="chip" onclick="filterMateriBab('2', this)">Bab 2: Munakahat</button>
+      <button class="chip" onclick="filterMateriBab('3', this)">Bab 3: Mawaris</button>
+      <button class="chip" onclick="filterMateriBab('4', this)">Bab 4: Qanun Aceh</button>
+    </div>
+    <div id="materiList"></div>
+  </section>
+
+  <!-- ==================== 3. FLASHCARD ==================== -->
+  <section id="view-flashcard" class="section-view">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 class="sec-title" style="margin:0;">🗂️ Flashcard Istilah</h2>
+      <span class="pill-badge" id="fcStatsBadge">Hafal: 0 / 24</span>
+    </div>
+
+    <div class="chips-row">
+      <button class="chip active" onclick="filterFC('all', this)">Semua (24)</button>
+      <button class="chip" onclick="filterFC('unmastered', this)">Perlu Diulang</button>
+      <button class="chip" onclick="shuffleFC()">🔀 Acak</button>
+    </div>
+
+    <div class="fc-stage" onclick="flipFlashcard()">
+      <div class="fc-inner" id="fcInner">
+        <div class="fc-face fc-front">
+          <div style="font-size:0.74rem; color:#fde047; font-weight:700; letter-spacing:1px; margin-bottom:10px;" id="fcBabTag">BAB 1</div>
+          <div class="ar" style="font-size:1.85rem; color:#fde047; margin-bottom:6px;" id="fcArabic"></div>
+          <div style="font-size:1.2rem; font-weight:800;" id="fcTerm"></div>
+          <div style="font-size:0.78rem; color:#cbd5e1; margin-top:16px;">👆 Ketuk kartu untuk membalik</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div style="font-size:0.74rem; color:#6ee7b7; font-weight:700; letter-spacing:1px; margin-bottom:10px;">PENJELASAN & INTI HUKUM</div>
+          <div style="font-size:0.98rem; line-height:1.6;" id="fcDef"></div>
+          <div style="font-size:0.78rem; color:#fde68a; margin-top:14px;" id="fcProgressInfo">Kartu 1 / 24</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="btn btn-outline" onclick="markFC(false)">🔁 Ulangi Lagi</button>
+      <button class="btn btn-emerald" onclick="markFC(true)">✅ Sudah Hafal</button>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button class="btn btn-outline" style="flex:1;" onclick="navFC(-1)">⬅️ Sebelumnya</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="navFC(1)">Berikutnya ➡️</button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. KUIS PILIHAN GANDA (42 SOAL) ==================== -->
+  <section id="view-kuis" class="section-view">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 class="sec-title" style="margin:0;">⚡ Kuis 42 Soal Acak</h2>
+      <span class="pill-badge" id="quizScoreBadge">Skor: 0</span>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+        <span id="quizNumLabel">Soal 1 dari 42</span>
+        <span id="quizBabLabel" style="color:var(--gold); font-weight:700;">Bab 1</span>
+      </div>
+      <div style="font-size:1rem; font-weight:700; line-height:1.5; margin-bottom:14px;" id="quizQText"></div>
+      <div id="quizOptList"></div>
+      <div id="quizFeedback" class="gold-highlight" style="display:none; font-size:0.87rem;"></div>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="btn btn-outline" onclick="resetQuiz()">🔄 Acak Ulang</button>
+        <button class="btn btn-gold" id="quizNextBtn" style="flex:1; display:none;" onclick="nextQuizQ()">Soal Berikutnya ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. LATIHAN URAIAN & SIMULASI UAS ==================== -->
+  <section id="view-uraian" class="section-view">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <h2 class="sec-title" style="margin:0;">✍️ Latihan Uraian UAS (16 Soal)</h2>
+      <button class="btn btn-gold" style="padding:8px 13px; font-size:0.8rem;" onclick="startSimulasiUAS()">⏱️ Mode Simulasi UAS (5 Soal)</button>
+    </div>
+
+    <!-- Panel Timer Simulasi UAS -->
+    <div class="card" id="simulasiBanner" style="display:none; border-color:#f59e0b;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:0.75rem; font-weight:800; color:var(--gold);">🔥 MODE SIMULASI UAS AKTIF (5 SOAL ACAK)</div>
+          <div style="font-size:1.45rem; font-weight:800; font-variant-numeric:tabular-nums;" id="simTimerText">15:00</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-emerald" style="padding:8px 12px; font-size:0.8rem;" id="simPauseBtn" onclick="toggleSimTimer()">⏸️ Jeda</button>
+          <button class="btn btn-outline" style="padding:8px 12px; font-size:0.8rem;" onclick="exitSimulasi()">✖ Keluar</button>
+        </div>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
+        Gunakan pola: <b>1. Definisi → 2. Dasar Hukum / Syarat → 3. Analisis Contoh Kasus</b>.
+      </p>
+    </div>
+
+    <div id="uraianContainer"></div>
+  </section>
+
+  <!-- ==================== 6. STUDI KASUS & KALKULATOR WARIS ==================== -->
+  <section id="view-waris" class="section-view">
+    <h2 class="sec-title">⚖️ Kalkulator & Urutan Mawaris</h2>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:0.85rem; font-weight:800; color:var(--gold);">Simulasi Pembagian Harta Warisan</span>
+        <button class="chip" onclick="loadContohKasusWaris()">📋 Isi Contoh Kasus</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Jenis Harta</label>
+          <select id="wJenisHarta" class="form-control">
+            <option value="bersama">Harta Bersama (Gono-Gini)</option>
+            <option value="bawaan">Harta Bawaan / Pribadi Pewaris</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Total Harta Peninggalan / Tirkah (Rp)</label>
+          <input type="number" id="wTotalHarta" class="form-control" value="300000000">
+        </div>
+        <div class="form-group">
+          <label>Biaya Pengurusan Jenazah / Tajhiz (Rp)</label>
+          <input type="number" id="wTajhiz" class="form-control" value="5000000">
+        </div>
+        <div class="form-group">
+          <label>Utang Pewaris (Rp)</label>
+          <input type="number" id="wUtang" class="form-control" value="15000000">
+        </div>
+        <div class="form-group">
+          <label>Wasiat (Maksimal 1/3 dari Harta Bersih) (Rp)</label>
+          <input type="number" id="wWasiat" class="form-control" value="20000000">
+        </div>
+        <div class="form-group">
+          <label>Status Pasangan yang Hidup</label>
+          <select id="wPasangan" class="form-control">
+            <option value="istri">Istri (Pewaris adalah Suami)</option>
+            <option value="suami">Suami (Pewaris adalah Istri)</option>
+            <option value="tidak">Tidak Ada Pasangan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Jumlah Anak Laki-laki (Asabah)</label>
+          <input type="number" id="wAnakLk" class="form-control" min="0" value="1">
+        </div>
+        <div class="form-group">
+          <label>Jumlah Anak Perempuan</label>
+          <input type="number" id="wAnakPr" class="form-control" min="0" value="2">
+        </div>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="hitungWaris()">🧮 Hitung Urutan Pembagian Waris</button>
+    </div>
+
+    <div class="card" id="warisResultCard" style="display:none;"></div>
+  </section>
+
+</main>
+
+<!-- ==================== 7. KARTU HAFALAN CEPAT (FULLSCREEN) ==================== -->
+<div class="cheatsheet-overlay" id="cheatSheetOverlay">
+  <div style="max-width:820px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-gold); padding-bottom:10px;">
+      <div>
+        <h2 class="sec-title" style="margin:0;">⚡ Kartu Hafalan Cepat (10 Menit Sebelum UAS)</h2>
+        <p style="font-size:0.8rem; color:var(--text-muted);">Ringkasan padat 4 Bab untuk kunci jawaban uraian deskriptif-analitis</p>
+      </div>
+      <button class="btn btn-gold" onclick="closeCheatSheet()">✖ Tutup</button>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--gold); margin-bottom:6px;">1. Sumber Hukum Islam</h3>
+      <ul style="padding-left:18px; font-size:0.88rem; line-height:1.6;">
+        <li><b>Al-Qur'an:</b> Kalam Allah (mutawatir, turun bulan Ramadan), hukum tertinggi. Mengatur secara <b>spesifik</b> (waris) & <b>umum/mujmal</b>.</li>
+        <li><b>Karakteristik Ayat:</b> Universal-fleksibel, banyak bersifat <i>mujmal</i> (perlu hadis), memperhatikan kemampuan manusia (<i>adamul haraj</i>).</li>
+        <li><b>Maqashid Syariah (5 Pokok):</b> <i>Hifzh ad-Din</i> (Agama), <i>an-Nafs</i> (Jiwa), <i>al-'Aql</i> (Akal), <i>an-Nasl</i> (Keturunan), <i>al-Mal</i> (Harta).</li>
+        <li><b>Fungsi Sunnah:</b> <i>Bayan at-Taqrir</i> (memperkuat), <i>Bayan at-Tafsir</i> (merinci ayat mujmal), <i>Bayan at-Tasyri'</i> (menetapkan hukum baru).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--gold); margin-bottom:6px;">2. Hukum Perkawinan (Munakahat)</h3>
+      <ul style="padding-left:18px; font-size:0.88rem; line-height:1.6;">
+        <li><b>Etimologi & UUP:</b> <i>Zawwaja</i> (pasangan), <i>Nakaha</i> (menghimpun). UU No. 1/1974 Pasal 1: Ikatan lahir-batin (K. Wantjik Saleh: keduanya menyatu) membentuk keluarga bahagia & kekal berdasarkan Ketuhanan YME.</li>
+        <li><b>Tujuan:</b> <b>Sakinah</b> (ketenangan jiwa), <b>Mawaddah</b> (cinta tulus membahagiakan), <b>Warahmah</b> (kasih sayang & rahmat).</li>
+        <li><b>6 Prinsip:</b> Berpasangan, janji kokoh (<i>mitsaqan ghalizhan</i>), saling cinta, saling hormat, saling jaga, saling ridha. Preventif zina: <b>puasa & jaga pandangan</b>.</li>
+        <li><b>Analisis Tren (-30% sejak 2019):</b> Turun dari 2,1 juta/thn (2014–2018) ke 1,47 juta/thn (2020–2025). Faktor: (1) Regulasi usia nikah wanita <b>19 thn dgn izin ortu, &gt;21 thn tanpa izin</b>, (2) Pendidikan & kemandirian wanita, (3) Tekanan finansial/kerja, (4) Pergeseran paradigma (takut cerai/<i>baby blues/mokondo</i>) & budaya mahar/pesta mahal.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--gold); margin-bottom:6px;">3. Hukum Kewarisan (Mawaris)</h3>
+      <ul style="padding-left:18px; font-size:0.88rem; line-height:1.6;">
+        <li><b>Rukun Waris:</b> <i>Muwarrits</i> (pewaris), <i>Warits</i> (ahli waris), <i>Mauruts</i> (harta warisan). Wanita berubah dari <i>objek hukum</i> menjadi <i>subjek hukum</i>.</li>
+        <li><b>Urutan Pembagian:</b> (1) Pisahkan harta bawaan & bagi 2 harta bersama, (2) Biaya jenazah (<i>tajhiz</i>), (3) Lunasi utang, (4) Wasiat (maks <b>1/3</b>, tidak boleh ke ahli waris kecuali semua rela), (5) <i>Ashabul Furudh</i>, (6) <i>Asabah</i> (penghabis sisa).</li>
+        <li><b>Penghalang Waris:</b> Pembunuhan/fitnah berat (<i>al-qatlu</i>), beda agama (<i>ikhtilaf ad-din</i>), perbudakan (<i>ar-riqq</i>).</li>
+        <li><b>Wasiat Wajibah:</b> Anak angkat, ortu angkat, anak tiri, cucu terhalang, anak luar nikah, anak beda agama. <b>Hukum Sukarela:</b> Hitung bagian pasti dulu, baru musyawarah kerelaan.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="color:var(--gold); margin-bottom:6px;">4. Qanun Aceh</h3>
+      <ul style="padding-left:18px; font-size:0.88rem; line-height:1.6;">
+        <li><b>Landasan:</b> Pasal 18B ayat (1) UUD 1945, UU No. 44/1999 (Keistimewaan Aceh), UU No. 11/2006 (UUPA). Setingkat Perda khusus (<i>lex specialis</i>), uji materiil di <b>Mahkamah Agung</b>.</li>
+        <li><b>Lembaga:</b> <b>Mahkamah Syar'iyah</b> (peradilan <i>Ahwal al-Syakhshiyah</i>, <i>Muamalah</i>, & <i>Jinayah</i>), <b>MPU</b> (mitra sejajar pemberi fatwa), <b>Wilayatul Hisbah/WH</b> (polisi syariat pengawas), <b>Dinas Syariat Islam/DSI</b> (pelaksana teknis).</li>
+        <li><b>Qanun Utama:</b> Qanun No. 11/2002 (Aqidah, Ibadah, Syiar), Qanun No. 6/2014 (Hukum Jinayat), Qanun No. 7/2013 (Hukum Acara Jinayat).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BOTTOM NAVIGATION ==================== -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="beranda" onclick="goTab('beranda')">
+    <span class="ico">🕌</span><span>Beranda</span>
+  </button>
+  <button class="nav-btn" data-tab="materi" onclick="goTab('materi')">
+    <span class="ico">📖</span><span>Materi</span>
+  </button>
+  <button class="nav-btn" data-tab="flashcard" onclick="goTab('flashcard')">
+    <span class="ico">🗂️</span><span>Flashcard</span>
+  </button>
+  <button class="nav-btn" data-tab="kuis" onclick="goTab('kuis')">
+    <span class="ico">⚡</span><span>Kuis (42)</span>
+  </button>
+  <button class="nav-btn" data-tab="uraian" onclick="goTab('uraian')">
+    <span class="ico">✍️</span><span>Uraian UAS</span>
+  </button>
+  <button class="nav-btn" data-tab="waris" onclick="goTab('waris')">
+    <span class="ico">⚖️</span><span>Waris</span>
+  </button>
+</nav>
+
+<script>
+/* ==========================================================================
+   DATA MATERI, FLASHCARD, KUIS (42 SOAL), DAN URAIAN UAS (16 SOAL)
+   ========================================================================== */
+const MATERI_ITEMS = [
+  {
+    id: "m1", bab: "1", babName: "Bab 1 • Sumber Hukum Islam",
+    title: "1.1 Pengertian & Kedudukan Al-Qur'an",
+    summary: "Kalam Allah yang diturunkan pada bulan Ramadan melalui Malaikat Jibril secara mutawatir sebagai sumber hukum tertinggi.",
+    html: `
+      <p>Secara terminologis, <span class="term-pill"><span class="ar">ٱلْقُرْآنُ</span> <b>Al-Qur'an</b> (Bacaan)</span> adalah kalam Allah SWT yang diturunkan kepada Nabi Muhammad SAW melalui perantara Malaikat Jibril, tertulis dalam mushaf, diriwayatkan secara <span class="term-pill"><span class="ar">مُتَوَاتِر</span> <b>Mutawatir</b> (diriwayatkan banyak orang sehingga mustahil berdusta)</span>, dan membacanya bernilai ibadah.</p>
+      <div class="gold-highlight">
+        <b>Kedudukan & Waktu Turun:</b> Al-Qur'an diturunkan pertama kali pada bulan Ramadan dan berkedudukan sebagai <b>sumber hukum utama dan tertinggi</b> dalam Islam sehingga tidak ada perdebatan mengenai kebenarannya.
+      </div>
+      <p><b>Dua Cara Al-Qur'an Mengatur Kehidupan Manusia:</b></p>
+      <ol style="padding-left:18px; margin-top:4px;">
+        <li><b>Secara Spesifik (Terperinci):</b> Mengatur hal-hal mendetail agar tidak terjadi perselisihan, seperti pembagian <b>ahli waris (mawaris)</b>, batas-batas pidana, dan ketentuan ibadah pokok.</li>
+        <li><b>Secara Umum (Global):</b> Menetapkan prinsip-prinsip dasar keadilan, musyawarah, dan muamalah yang membutuhkan penjabaran teknis dari Hadis Nabi.</li>
+      </ol>
+    `
+  },
+  {
+    id: "m2", bab: "1", babName: "Bab 1 • Sumber Hukum Islam",
+    title: "1.2 Karakteristik Ayat Al-Qur'an & Maqashid Syariah",
+    summary: "Ayat Al-Qur'an bersifat universal-fleksibel, banyak yang mujmal, dan memperhatikan kemampuan manusia.",
+    html: `
+      <p><b>Tiga Karakteristik Ayat Al-Qur'an:</b></p>
+      <ol style="padding-left:18px;">
+        <li><b>Universal dan Fleksibel:</b> Berlaku untuk seluruh umat manusia lintas ruang dan waktu.</li>
+        <li><b>Banyak Bersifat Mujmal:</b> <span class="term-pill"><span class="ar">مُجْمَل</span> <b>Mujmal</b> (Global/Umum)</span> yakni ayat-ayat yang membutuhkan terjemahan atau rincian operasional dari Hadis Nabi.</li>
+        <li><b>Memperhatikan Kemampuan Manusia:</b> <span class="term-pill"><span class="ar">عَدَمُ الْحَرَج</span> <b>'Adamul Haraj</b> (Tidak Menyulitkan)</span> yakni syariat diturunkan sesuai batas kesanggupan manusia.</li>
+      </ol>
+      <div class="gold-highlight">
+        <b>Tujuan Hukum Islam (<span class="ar">مَقَاصِدُ الشَّرِيعَةِ</span> Maqashid Syariah):</b><br>
+        Mewujudkan kemaslahatan dengan memelihara 5 pokok: (1) <b>Hifzh ad-Din</b> (Agama), (2) <b>Hifzh an-Nafs</b> (Jiwa), (3) <b>Hifzh al-'Aql</b> (Akal), (4) <b>Hifzh an-Nasl</b> (Keturunan), dan (5) <b>Hifzh al-Mal</b> (Harta).
+      </div>
+    `
+  },
+  {
+    id: "m3", bab: "1", babName: "Bab 1 • Sumber Hukum Islam",
+    title: "1.3 Fungsi Sunnah/Hadis & Ijma' terhadap Al-Qur'an",
+    summary: "Sunnah berfungsi sebagai Bayan at-Taqrir, Bayan at-Tafsir, dan Bayan at-Tasyri'.",
+    html: `
+      <p>Setelah Al-Qur'an, sumber hukum Islam berikutnya adalah <b>Hadis/Sunnah</b> dan <span class="term-pill"><span class="ar">إِجْمَاع</span> <b>Ijma'</b> (Kesepakatan para ulama)</span>.</p>
+      <p style="margin-top:8px;"><b>Tiga Fungsi Utama Sunnah terhadap Al-Qur'an:</b></p>
+      <ul style="padding-left:18px; margin-top:4px;">
+        <li><span class="term-pill"><span class="ar">بَيَانُ التَّقْرِير</span> <b>Bayan at-Taqrir</b></span>: Memperkuat dan menegaskan hukum yang sudah tercantum di dalam Al-Qur'an.</li>
+        <li><span class="term-pill"><span class="ar">بَيَانُ التَّفْسِير</span> <b>Bayan at-Tafsir</b></span>: Menjelaskan serta merinci ayat-ayat Al-Qur'an yang masih bersifat global (<i>mujmal</i>), seperti tata cara salat dan kadar zakat.</li>
+        <li><span class="term-pill"><span class="ar">بَيَانُ التَّشْرِيع</span> <b>Bayan at-Tasyri'</b></span>: Menetapkan hukum baru yang belum disebutkan secara eksplisit di dalam Al-Qur'an.</li>
+      </ul>
+    `
+  },
+  {
+    id: "m4", bab: "2", babName: "Bab 2 • Hukum Perkawinan (Munakahat)",
+    title: "2.1 Pengertian, Landasan UU & Tujuan Sakinah Mawaddah Warahmah",
+    summary: "Zawwaja (pasangan) & Nakaha (menghimpun); ikatan lahir-batin menuju keluarga sakinah, mawaddah, warahmah.",
+    html: `
+      <p>Masalah pernikahan dibahas dalam sekitar <b>80 ayat Al-Qur'an</b>. Secara bahasa berasal dari kata <span class="term-pill"><span class="ar">زَوَّجَ</span> <b>Zawwaja</b> (Pasangan / <i>zauj-zaujah</i> / belahan jiwa)</span> dan <span class="term-pill"><span class="ar">نَكَحَ</span> <b>Nakaha</b> (Menghimpun)</span>, yaitu menghimpun dua insan menjadi suami-istri untuk saling melengkapi kekurangan.</p>
+      <div class="gold-highlight">
+        <b>UU No. 1 Tahun 1974 Pasal 1:</b> "Perkawinan ialah ikatan lahir dan batin antara seorang pria dengan seorang wanita sebagai suami istri dengan tujuan membentuk keluarga (rumah tangga) yang bahagia dan kekal berdasarkan Ketuhanan Yang Maha Esa."<br>
+        <i>Pendapat K. Wantjik Saleh:</i> Perkawinan bukan hanya aspek lahir atau batin saja, melainkan perpaduan keduanya secara utuh.
+      </div>
+      <p><b>Hakikat & Tujuan Pernikahan:</b></p>
+      <ul style="padding-left:18px;">
+        <li><b>3 Hakikat:</b> (1) Perjanjian saling mengikat (<span class="ar">مِيثَاقًا غَلِيظًا</span> <i>Mitsaqan Ghalizhan</i>), (2) Melegalkan hubungan intim pria-wanita, (3) Dilakukan tanpa paksaan demi kebahagiaan.</li>
+        <li><b>Tujuan Islam:</b> <span class="term-pill"><span class="ar">سَكِينَة</span> <b>Sakinah</b> (ketenangan/kestabilan jiwa)</span>, <span class="term-pill"><span class="ar">مَوَدَّة</span> <b>Mawaddah</b> (cinta tulus & dorongan membahagiakan)</span>, dan <span class="term-pill"><span class="ar">رَحْمَة</span> <b>Warahmah</b> (kasih sayang & kelembutan hati)</span>.</li>
+        <li><b>6 Prinsip:</b> Berpasangan, janji kokoh, saling cinta, saling hormat, saling jaga, dan saling ridha.</li>
+        <li><b>Preventif Pra-Nikah:</b> Berzina bukan jalan keluar; Islam menganjurkan <b>berpuasa</b> dan <b>menjaga pandangan</b> (<span class="ar">غَضُّ الْبَصَر</span> <i>ghadhdhul bashar</i>).</li>
+      </ul>
+    `
+  },
+  {
+    id: "m5", bab: "2", babName: "Bab 2 • Hukum Perkawinan (Munakahat)",
+    title: "2.2 Analisis Penurunan Angka Pernikahan (Tren Turun 30%)",
+    summary: "Rata-rata pernikahan turun dari 2,1 juta/tahun (2014–2018) menjadi 1,47 juta/tahun (2020–2025) akibat 4 faktor utama.",
+    html: `
+      <div class="gold-highlight">
+        <b>Data Tren Nasional:</b> Angka pernikahan mulai menurun sekitar <b>30% sejak 2019</b>. Pada periode 2014–2018 rata-rata pernikahan mencapai <b>± 2,1 juta/tahun</b>, sedangkan pada periode 2020–2025 turun menjadi sekitar <b>1,47 juta/tahun</b>.
+      </div>
+      <p><b>4 Faktor Penyebab Penurunan Pernikahan:</b></p>
+      <ol style="padding-left:18px; margin-top:4px;">
+        <li><b>Faktor Regulasi:</b> Pemerintah menaikkan batas minimal usia nikah perempuan menjadi <b>19 tahun</b> (dengan surat izin/dispensasi orang tua) dan <b>di atas 21 tahun</b> (tanpa surat izin orang tua).</li>
+        <li><b>Faktor Pendidikan & Kemandirian:</b> Perempuan memiliki kesempatan luas untuk menempuh pendidikan tinggi dan berkarier sehingga lebih mandiri.</li>
+        <li><b>Tekanan Finansial & Lapangan Kerja:</b> Sulitnya lapangan pekerjaan memicu krisis finansial kaum muda sehingga muncul ketakutan memulai rumah tangga.</li>
+        <li><b>Pergeseran Paradigma & Budaya Konsumtif:</b> Keterbukaan informasi mengekspos perceraian figur publik dan istilah negatif (<i>baby blues</i>, <i>mokondo</i>), diperberat tuntutan budaya mahar mahal dan pesta mewah di tengah ekonomi sulit.</li>
+      </ol>
+    `
+  },
+  {
+    id: "m6", bab: "3", babName: "Bab 3 • Hukum Kewarisan (Mawaris)",
+    title: "3.1 Konsep Dasar Mawaris, Jenis Harta & Status Wanita",
+    summary: "Perbedaan tirkah vs harta warisan, harta bersama vs bawaan, dan perubahan status wanita menjadi subjek hukum.",
+    html: `
+      <p><b>Ilmu Waris (<span class="ar">مَوَارِيث</span> Mawaris / Faraidh)</b> adalah ilmu yang mempelajari peralihan hak dan kewajiban atas harta dari pewaris kepada ahli waris.</p>
+      <ul style="padding-left:18px; margin-top:6px;">
+        <li><b>Harta Peninggalan vs Harta Warisan:</b> <span class="term-pill"><span class="ar">تَرِكَة</span> <b>Tirkah</b> (Harta Peninggalan)</span> adalah <i>harta kotor</i> keseluruhan saat pewaris wafat, sedangkan <b>Harta Warisan</b> adalah <i>harta bersih</i> siap bagi setelah dikurangi biaya jenazah, utang, pemisahan harta bersama/bawaan, dan wasiat.</li>
+        <li><b>Harta Bersama vs Harta Bawaan:</b> <b>Harta bersama</b> diperoleh suami-istri selama perkawinan berlangsung; <b>harta bawaan</b> dimiliki masing-masing sebelum pernikahan.</li>
+        <li><b>Status Wanita:</b> Sebelum Al-Qur'an turun wanita dianggap <b>objek hukum</b>; setelah Al-Qur'an turun wanita diangkat menjadi <b>subjek hukum</b> yang berhak menerima warisan.</li>
+      </ul>
+    `
+  },
+  {
+    id: "m7", bab: "3", babName: "Bab 3 • Hukum Kewarisan (Mawaris)",
+    title: "3.2 Rukun, Dasar Ahli Waris, Penghalang Waris & Wasiat Wajibah",
+    summary: "3 rukun waris, status anak di luar nikah, 3 penghalang waris, batas wasiat 1/3, dan hukum sukarela.",
+    html: `
+      <p><b>3 Rukun Waris:</b> <span class="term-pill"><span class="ar">مُوَرِّث</span> <b>Muwarrits</b> (Pewaris)</span>, <span class="term-pill"><span class="ar">وَارِث</span> <b>Warits</b> (Ahli Waris)</span>, dan <span class="term-pill"><span class="ar">مَوْرُوث</span> <b>Mauruts</b> (Harta Warisan)</span>.</p>
+      <p style="margin-top:6px;"><b>2 Dasar Hubungan Ahli Waris:</b> (1) <b>Hubungan darah (nasab)</b> dari perkawinan sah — anak di luar nikah tidak menjadi ahli waris nasab ayah biologisnya karena tidak didahului perkawinan sah, namun tetap bisa mendapat bagian harta melalui <b>Wasiat Wajibah</b>; (2) <b>Hubungan perkawinan sah</b> (suami atau para istri).</p>
+      <div class="gold-highlight">
+        <b>3 Penghalang Waris (<span class="ar">مَوَانِعُ الْإِرْث</span> Mawani' al-Irts):</b><br>
+        1. <b>Pembunuhan (<span class="ar">الْقَتْل</span> Al-Qatlu):</b> Membunuh, mencoba membunuh, menganiaya berat, atau memfitnah pewaris.<br>
+        2. <b>Perbedaan Agama (<span class="ar">اخْتِلَافُ الدِّين</span> Ikhtilaf ad-Din):</b> Muslim dan non-Muslim tidak saling mewarisi.<br>
+        3. <b>Perbudakan (<span class="ar">الرِّقّ</span> Ar-Riqq):</b> Status hamba sahaya.
+      </div>
+      <ul style="padding-left:18px;">
+        <li><b>Wasiat Biasa:</b> Maksimal <b>1/3 dari total harta bersih</b>; hanya untuk pihak yang dituliskan dan <b>tidak boleh untuk ahli waris</b> kecuali atas kerelaan seluruh ahli waris lain.</li>
+        <li><b>Wasiat Wajibah:</b> Diberikan kepada <i>anak angkat, orang tua angkat, anak tiri, cucu yang terhalang, anak di luar nikah, dan anak berbeda agama</i>.</li>
+        <li><b>Asabah (<span class="ar">عَصَبَة</span>) & Hukum Sukarela:</b> <i>Asabah</i> adalah ahli waris yang menghabiskan sisa harta. Pada <b>hukum sukarela</b>, bagian pasti tiap orang wajib dihitung dulu secara syariat, baru dimusyawarahkan kerelaannya.</li>
+      </ul>
+    `
+  },
+  {
+    id: "m8", bab: "3", babName: "Bab 3 • Hukum Kewarisan (Mawaris)",
+    title: "3.3 Urutan Pembagian & 6 Hikmah Mawaris",
+    summary: "6 langkah penyelesaian harta waris dan 6 hikmah pembagian warisan menurut syariat.",
+    html: `
+      <p><b>Urutan Penyelesaian Pembagian Waris:</b></p>
+      <ol style="padding-left:18px;">
+        <li>Pisahkan <b>harta bawaan</b> dan bagi dua <b>harta bersama</b> (hak pasangan hidup).</li>
+        <li>Keluarkan biaya pengurusan jenazah (<span class="ar">تَجْهِيز</span> <i>tajhiz</i>).</li>
+        <li>Lunasi seluruh <b>utang</b> pewaris.</li>
+        <li>Tunaikan <b>wasiat</b> (maksimal 1/3 dari harta bersih).</li>
+        <li>Bagikan kepada ahli waris pokok (<span class="ar">أَصْحَابُ الْفُرُوض</span> <i>Ashabul Furudh</i>).</li>
+        <li>Serahkan sisa harta kepada ahli waris <b>Asabah</b>.</li>
+      </ol>
+      <div class="gold-highlight">
+        <b>6 Hikmah Pembagian Warisan:</b> (1) Kepastian hak, (2) Keadilan proporsional, (3) Perlindungan pihak rentan, (4) Mencegah sengketa, (5) Menertibkan kewajiban (melunasi utang), dan (6) Menjaga sirkulasi harta.
+      </div>
+    `
+  },
+  {
+    id: "m9", bab: "4", babName: "Bab 4 • Qanun Aceh",
+    title: "4.1 Landasan Hukum, Kedudukan & Lembaga Qanun Aceh",
+    summary: "Payung hukum UUPA, kedudukan lex specialis, Mahkamah Syar'iyah, MPU, WH, dan DSI.",
+    html: `
+      <p><b>Qanun Aceh</b> adalah peraturan perundang-undangan sejenis Peraturan Daerah (Perda) Provinsi yang mengatur penyelenggaraan pemerintahan dan kehidupan masyarakat Aceh sebagai wujud keistimewaan dan otonomi khusus.</p>
+      <div class="gold-highlight">
+        <b>3 Landasan Konstitusional & Yuridis:</b><br>
+        1. <b>Pasal 18B ayat (1) UUD 1945:</b> Pengakuan satuan pemerintahan daerah bersifat khusus/istimewa.<br>
+        2. <b>UU No. 44 Tahun 1999:</b> Penyelenggaraan Keistimewaan Aceh (agama, adat, pendidikan, peran ulama).<br>
+        3. <b>UU No. 11 Tahun 2006 (UUPA):</b> Payung hukum utama berlakunya Syariat Islam secara <i>kaffah</i> di Aceh.
+      </div>
+      <p><b>Kedudukan & 4 Lembaga Pelaksana Syariat Islam:</b></p>
+      <ul style="padding-left:18px;">
+        <li><b>Kedudukan Qanun:</b> Setingkat Perda Provinsi bersifat <i>lex specialis</i>; pengujian (<i>judicial review</i>) dilakukan langsung oleh <b>Mahkamah Agung (MA)</b>.</li>
+        <li><b>Mahkamah Syar'iyah:</b> Lembaga peradilan khusus di Aceh yang mengadili perkara <i>Ahwal al-Syakhshiyah</i> (perkawinan, waris, wakaf), <i>Muamalah</i> (ekonomi syariah), dan <i>Jinayah</i> (pidana Islam).</li>
+        <li><b>MPU (Majelis Permusyawaratan Ulama):</b> Mitra sejajar Pemerintah Aceh yang memberikan fatwa dan pertimbangan kebijakan daerah.</li>
+        <li><b>Wilayatul Hisbah (WH):</b> Polisi Syariat yang bertugas melakukan sosialisasi, pengawasan, dan pembinaan pelaksanaan Qanun.</li>
+        <li><b>Dinas Syariat Islam (DSI):</b> Perangkat daerah perumus kebijakan teknis dan pembinaan Syariat Islam.</li>
+      </ul>
+    `
+  },
+  {
+    id: "m10", bab: "4", babName: "Bab 4 • Qanun Aceh",
+    title: "4.2 Qanun Jinayat & Keterkaitannya dengan Munakahat dan Mawaris",
+    summary: "Qanun Jinayat No. 6/2014 serta integrasi peradilan Mahkamah Syar'iyah pada ranah keluarga dan pidana.",
+    html: `
+      <p><b>Beberapa Qanun Utama Syariat Islam:</b></p>
+      <ul style="padding-left:18px;">
+        <li><b>Qanun No. 11 Tahun 2002:</b> Pelaksanaan Syariat Islam Bidang Aqidah, Ibadah, dan Syiar Islam.</li>
+        <li><b>Qanun Aceh No. 6 Tahun 2014 (Qanun Jinayat):</b> Mengatur hukum pidana Islam (<i>khamar</i>, <i>maisir</i>, <i>khalwat</i>, <i>ikhtilath</i>, zina, pelecehan seksual, pemerkosaan, <i>qadzaf</i>, <i>liwath</i>, <i>musahaqah</i>) dengan sanksi <i>'uqubat</i> cambuk, denda, atau penjara.</li>
+        <li><b>Qanun Aceh No. 7 Tahun 2013:</b> Hukum Acara Jinayat.</li>
+      </ul>
+      <div class="gold-highlight">
+        <b>Analisis Keterkaitan dengan Munakahat & Mawaris (Poin Plus UAS):</b><br>
+        Di provinsi lain, Pengadilan Agama hanya menangani perkara perdata Islam (nikah, waris, ekonomi syariah). Di Aceh, <b>Mahkamah Syar'iyah</b> mengintegrasikan penyelesaian sengketa <b>Munakahat</b> dan <b>Mawaris</b> dengan nilai adat/syariat Aceh sekaligus memiliki kewenangan <b>Jinayah</b> (misalnya menindak kasus zina/khalwat demi menjaga kesucian nasab dan keturunan/<i>Hifzh an-Nasl</i>).
+      </div>
+    `
+  }
+];
+
+const FLASHCARDS_DATA = [
+  { id: "fc1", bab: "Bab 1", ar: "مُتَوَاتِر", term: "Mutawatir", def: "Diriwayatkan oleh orang banyak pada setiap generasi sehingga mustahil sepakat untuk berdusta; menjadi syarat periwayatan Al-Qur'an." },
+  { id: "fc2", bab: "Bab 1", ar: "مُجْمَل", term: "Mujmal", def: "Ayat Al-Qur'an yang maknanya masih bersifat global/umum sehingga memerlukan rincian teknis dari Hadis Nabi." },
+  { id: "fc3", bab: "Bab 1", ar: "مَقَاصِدُ الشَّرِيعَةِ", term: "Maqashid Syariah", def: "Tujuan ditetapkannya hukum Islam untuk memelihara 5 pokok: Agama, Jiwa, Akal, Keturunan, dan Harta." },
+  { id: "fc4", bab: "Bab 1", ar: "حِفْظُ النَّفْس", term: "Hifzh an-Nafs", def: "Memelihara dan melindungi jiwa/nyawa manusia sebagai salah satu dari lima tujuan pokok syariat Islam." },
+  { id: "fc5", bab: "Bab 1", ar: "بَيَانُ التَّقْرِير", term: "Bayan at-Taqrir", def: "Fungsi Sunnah/Hadis dalam memperkuat dan menegaskan kembali hukum yang telah disebutkan di dalam Al-Qur'an." },
+  { id: "fc6", bab: "Bab 1", ar: "بَيَانُ التَّفْسِير", term: "Bayan at-Tafsir", def: "Fungsi Sunnah/Hadis dalam menjelaskan dan merinci ayat-ayat Al-Qur'an yang masih bersifat global (mujmal)." },
+  { id: "fc7", bab: "Bab 1", ar: "بَيَانُ التَّشْرِيع", term: "Bayan at-Tasyri'", def: "Fungsi Sunnah/Hadis dalam menetapkan ketentuan hukum baru yang belum diatur secara eksplisit di dalam Al-Qur'an." },
+  { id: "fc8", bab: "Bab 2", ar: "زَوَّجَ / نَكَحَ", term: "Zawwaja & Nakaha", def: "Zawwaja berarti pasangan (zauj-zaujah/belahan jiwa); Nakaha berarti menghimpun dua insan menjadi suami-istri." },
+  { id: "fc9", bab: "Bab 2", ar: "مِيثَاقًا غَلِيظًا", term: "Mitsaqan Ghalizhan", def: "Perjanjian yang sangat kokoh dan suci antara pria dan wanita dalam ikatan perkawinan." },
+  { id: "fc10", bab: "Bab 2", ar: "سَكِينَة", term: "Sakinah", def: "Ketenangan, kedamaian, ketenteraman, dan kestabilan jiwa dalam kehidupan rumah tangga." },
+  { id: "fc11", bab: "Bab 2", ar: "مَوَدَّة", term: "Mawaddah", def: "Cinta yang tulus, rasa kasih yang kuat, dan dorongan besar untuk selalu membahagiakan pasangan." },
+  { id: "fc12", bab: "Bab 2", ar: "رَحْمَة", term: "Warahmah", def: "Kasih sayang, belas kasih, kelembutan hati, dan rahmat Allah dalam keluarga." },
+  { id: "fc13", bab: "Bab 2", ar: "غَضُّ الْبَصَر", term: "Ghadhdhul Bashar", def: "Menjaga pandangan sebagai salah satu langkah preventif dalam Islam (selain berpuasa) agar terhindar dari zina." },
+  { id: "fc14", bab: "Bab 3", ar: "تَرِكَة", term: "Tirkah (Harta Peninggalan)", def: "Seluruh harta kotor peninggalan pewaris saat wafat sebelum dikurangi biaya jenazah, utang, harta bersama, dan wasiat." },
+  { id: "fc15", bab: "Bab 3", ar: "مُوَرِّث", term: "Muwarrits", def: "Orang yang meninggal dunia (secara hakiki maupun putusan pengadilan) dan meninggalkan harta warisan (Pewaris)." },
+  { id: "fc16", bab: "Bab 3", ar: "وَارِث", term: "Warits", def: "Orang yang masih hidup saat pewaris wafat dan memiliki hubungan darah atau perkawinan sah untuk menerima warisan." },
+  { id: "fc17", bab: "Bab 3", ar: "مَوْرُوث", term: "Mauruts", def: "Harta bersih yang siap dibagikan kepada ahli waris setelah dikurangi tajhiz, utang, dan wasiat." },
+  { id: "fc18", bab: "Bab 3", ar: "وَصِيَّة وَاجِبَة", term: "Wasiat Wajibah", def: "Kebijakan hukum negara untuk memberi bagian harta kepada anak angkat, ortu angkat, anak tiri, cucu terhalang, anak luar nikah, & anak beda agama." },
+  { id: "fc19", bab: "Bab 3", ar: "عَصَبَة", term: "Asabah", def: "Ahli waris yang berhak menghabiskan seluruh sisa harta setelah bagian ahli waris pokok (Ashabul Furudh) dibagikan." },
+  { id: "fc20", bab: "Bab 3", ar: "مَوَانِعُ الْإِرْث", term: "Mawani' al-Irts", def: "Tiga penghalang kewarisan: pembunuhan/fitnah berat (al-qatlu), perbedaan agama (ikhtilaf ad-din), dan perbudakan (ar-riqq)." },
+  { id: "fc21", bab: "Bab 3", ar: "تَجْهِيز", term: "Tajhiz al-Janazah", def: "Biaya pengurusan jenazah pewaris yang wajib didahulukan pembayarannya dari harta peninggalan sebelum pembagian waris." },
+  { id: "fc22", bab: "Bab 4", ar: "قَانُون", term: "Qanun Aceh", def: "Peraturan perundang-undangan sejenis Perda Provinsi di Aceh sebagai wujud pelaksanaan keistimewaan dan Syariat Islam." },
+  { id: "fc23", bab: "Bab 4", ar: "مَحْكَمَة شَرْعِيَّة", term: "Mahkamah Syar'iyah", def: "Lembaga peradilan khusus di Aceh yang berwenang mengadili perkara Ahwal al-Syakhshiyah, Muamalah, dan Jinayah." },
+  { id: "fc24", bab: "Bab 4", ar: "وِلَايَةُ الْحِسْبَة", term: "Wilayatul Hisbah (WH)", def: "Polisi Syariat di Aceh yang bertugas melakukan sosialisasi, pengawasan, dan pembinaan pelaksanaan Qanun Syariat Islam." }
+];
+
+/* 42 SOAL PILIHAN GANDA ACAP DARI 4 BAB */
+const QUIZ_BANK = [
+  // BAB 1 (10 Soal)
+  { bab: "Bab 1", q: "Secara terminologis, Al-Qur'an diriwayatkan secara mutawatir yang artinya...", opts: ["Diriwayatkan oleh satu sahabat terpercaya", "Diriwayatkan oleh banyak orang pada tiap generasi sehingga mustahil berdusta", "Ditulis setelah masa tabi'in", "Hanya berlaku pada masa Nabi"], ans: 1, exp: "Mutawatir berarti diriwayatkan oleh orang banyak secara berkesinambungan sehingga mustahil terjadi kebohongan." },
+  { bab: "Bab 1", q: "Al-Qur'an pertama kali diturunkan pada bulan...", opts: ["Muharram", "Rajab", "Ramadan", "Syawal"], ans: 2, exp: "Al-Qur'an diturunkan pertama kali pada bulan Ramadan sebagai petunjuk bagi manusia." },
+  { bab: "Bab 1", q: "Contoh ketentuan hukum yang diatur secara spesifik dan terperinci di dalam Al-Qur'an adalah...", opts: ["Sistem pemerintahan modern", "Pembagian harta warisan (mawaris)", "Teknologi perbankan digital", "Tata cara rapat musyawarah"], ans: 1, exp: "Al-Qur'an mengatur hukum ahli waris (mawaris) secara rinci dan spesifik agar meminimalkan konflik." },
+  { bab: "Bab 1", q: "Banyak ayat Al-Qur'an bersifat mujmal, maksudnya adalah...", opts: ["Ayat yang sudah dihapus hukumnya", "Ayat yang masih global/umum sehingga perlu penjelasan hadis", "Ayat yang hanya berlaku di Mekah", "Ayat yang tidak memiliki makna hukum"], ans: 1, exp: "Mujmal artinya global/umum sehingga memerlukan penjelasan teknis (bayan at-tafsir) dari Sunnah Nabi." },
+  { bab: "Bab 1", q: "Karakteristik Al-Qur'an yang tidak membebani manusia di luar batas kesanggupannya disebut...", opts: ["Mutawatir", "Adamul Haraj (memperhatikan kemampuan manusia)", "Qath'i", "Taqrir"], ans: 1, exp: "Syariat Islam memperhatikan kemampuan manusia dan tidak memberi beban di luar kesanggupan." },
+  { bab: "Bab 1", q: "Berikut ini yang BUKAN bagian dari lima pokok Maqashid Syariah adalah...", opts: ["Hifzh ad-Din (memelihara agama)", "Hifzh an-Nafs (memelihara jiwa)", "Hifzh al-Mal (memelihara harta)", "Hifzh as-Sulthah (memelihara kekuasaan)"], ans: 3, exp: "Lima Maqashid Syariah adalah memelihara agama, jiwa, akal, keturunan (an-nasl), dan harta." },
+  { bab: "Bab 1", q: "Fungsi Sunnah/Hadis dalam memperkuat hukum yang sudah ada di dalam Al-Qur'an disebut...", opts: ["Bayan at-Taqrir", "Bayan at-Tafsir", "Bayan at-Tasyri'", "Bayan an-Nasakh"], ans: 0, exp: "Bayan at-Taqrir berarti menetapkan/memperkuat kembali hukum yang telah disebutkan dalam Al-Qur'an." },
+  { bab: "Bab 1", q: "Ketika Hadis menjelaskan tata cara pelaksanaan salat yang perintahnya bersifat global dalam Al-Qur'an, fungsi ini disebut...", opts: ["Bayan at-Taqrir", "Bayan at-Tafsir", "Bayan at-Tasyri'", "Ijma'"], ans: 1, exp: "Bayan at-Tafsir adalah fungsi Sunnah merinci ayat Al-Qur'an yang masih mujmal (global)." },
+  { bab: "Bab 1", q: "Fungsi Sunnah dalam menetapkan hukum baru yang belum diatur secara eksplisit dalam Al-Qur'an disebut...", opts: ["Bayan at-Tasyri'", "Bayan at-Taqrir", "Bayan at-Tafsir", "Mutawatir"], ans: 0, exp: "Bayan at-Tasyri' adalah penetapan hukum baru oleh Nabi SAW atas hal yang belum dirinci di Al-Qur'an." },
+  { bab: "Bab 1", q: "Kesepakatan seluruh ulama mujtahid setelah wafatnya Rasulullah SAW mengenai suatu hukum syara' disebut...", opts: ["Qiyas", "Ijma'", "Maslahah Mursalah", "Istihsan"], ans: 1, exp: "Ijma' adalah kesepakatan para ulama sebagai sumber hukum ketiga setelah Al-Qur'an dan Hadis." },
+
+  // BAB 2 (11 Soal)
+  { bab: "Bab 2", q: "Secara etimologis, kata 'Zawwaja' dalam istilah perkawinan bermakna...", opts: ["Perjanjian dagang", "Pasangan / suami-istri / belahan jiwa", "Perceraian", "Harta mahar"], ans: 1, exp: "Zawwaja berarti pasangan (zauj-zaujah), sedangkan Nakaha berarti menghimpun." },
+  { bab: "Bab 2", q: "Jumlah ayat di dalam Al-Qur'an yang membahas masalah pernikahan adalah sekitar...", opts: ["20 ayat", "40 ayat", "80 ayat", "120 ayat"], ans: 2, exp: "Terdapat sekitar 80 ayat di dalam Al-Qur'an yang membahas tentang pernikahan." },
+  { bab: "Bab 2", q: "Menurut K. Wantjik Saleh, perkawinan dalam UU No. 1 Tahun 1974 Pasal 1 adalah...", opts: ["Hanya ikatan hukum lahiriah semata", "Hanya hubungan batiniah tanpa pencatatan", "Perpaduan utuh antara ikatan lahir dan batin sekaligus", "Kontrak sementara"], ans: 2, exp: "K. Wantjik Saleh menegaskan perkawinan memadukan aspek lahir dan batin untuk membentuk keluarga bahagia dan kekal." },
+  { bab: "Bab 2", q: "Tujuan perkawinan yang bermakna 'ketenangan, kedamaian, ketenteraman, dan kestabilan jiwa' adalah...", opts: ["Mawaddah", "Sakinah", "Warahmah", "Mitsaqan"], ans: 1, exp: "Sakinah berarti ketenangan dan kestabilan jiwa dalam rumah tangga." },
+  { bab: "Bab 2", q: "Cinta yang tulus dan dorongan kuat untuk selalu membahagiakan pasangan disebut...", opts: ["Sakinah", "Mawaddah", "Warahmah", "Ridha"], ans: 1, exp: "Mawaddah adalah cinta tulus dan keinginan besar untuk membahagiakan pasangan." },
+  { bab: "Bab 2", q: "Langkah preventif yang direkomendasikan agama Islam bagi pemuda yang belum mampu menikah agar terhindar dari zina adalah...", opts: ["Pacaran jarak jauh", "Berpuasa dan menjaga pandangan", "Menunda salat", "Menghindari majelis ilmu"], ans: 1, exp: "Berzina bukan jalan keluar; Islam menganjurkan berpuasa dan menjaga pandangan (ghadhdhul bashar)." },
+  { bab: "Bab 2", q: "Sejak tahun 2019, angka pernikahan di Indonesia mengalami penurunan sekitar...", opts: ["10%", "20%", "30%", "50%"], ans: 2, exp: "Angka pernikahan mulai menurun sekitar 30% sejak tahun 2019." },
+  { bab: "Bab 2", q: "Rata-rata angka pernikahan per tahun pada periode 2014–2018 sebelum turun menjadi 1,47 juta pada 2020–2025 adalah...", opts: ["1,8 juta per tahun", "2,1 juta per tahun", "2,8 juta per tahun", "3,2 juta per tahun"], ans: 1, exp: "Pada 2014–2018 rata-rata pernikahan sekitar 2,1 juta/tahun, lalu turun menjadi 1,47 juta/tahun pada 2020–2025." },
+  { bab: "Bab 2", q: "Menurut regulasi terbaru, batas minimal usia nikah seorang wanita dengan surat izin orang tua adalah...", opts: ["17 tahun", "18 tahun", "19 tahun", "21 tahun"], ans: 2, exp: "Batas minimal usia nikah wanita adalah 19 tahun dengan izin orang tua, dan di atas 21 tahun tanpa surat izin orang tua." },
+  { bab: "Bab 2", q: "Berikut ini yang termasuk 6 prinsip pernikahan dalam Islam adalah...", opts: ["Saling menuntut", "Janji kokoh (mitsaqan ghalizhan) dan saling ridha", "Persaingan karier", "Kerahasiaan harta mutlak"], ans: 1, exp: "Enam prinsip pernikahan: berpasangan, janji kokoh, saling cinta, saling hormat, saling jaga, dan saling ridha." },
+  { bab: "Bab 2", q: "Faktor budaya yang turut menurunkan minat menikah anak muda saat ini adalah...", opts: ["Mahar yang terlalu mudah", "Budaya pernikahan konsumtif dengan mahar mahal dan pesta mewah", "Larangan pesta dari pemerintah", "Kewajiban tinggal di desa"], ans: 1, exp: "Budaya pernikahan konsumtif (mahar mahal dan pesta mewah) di tengah sulitnya lapangan kerja membuat kaum muda takut menikah." },
+
+  // BAB 3 (11 Soal)
+  { bab: "Bab 3", q: "Perbedaan mendasar antara harta peninggalan (tirkah) dan harta warisan adalah...", opts: ["Tirkah harta bersih, warisan harta kotor", "Tirkah harta kotor total, warisan harta bersih setelah dikurangi biaya jenazah, utang, harta bersama, & wasiat", "Keduanya sama persis", "Tirkah hanya berupa tanah"], ans: 1, exp: "Harta peninggalan adalah harta kotor, sedangkan harta warisan adalah harta bersih yang siap dibagi." },
+  { bab: "Bab 3", q: "Harta yang diperoleh oleh suami-istri selama masa perkawinan berlangsung disebut...", opts: ["Harta bawaan", "Harta bersama", "Harta wasiat", "Harta wakaf"], ans: 1, exp: "Harta bersama diperoleh selama perkawinan, sedangkan harta bawaan dimiliki masing-masing sebelum menikah." },
+  { bab: "Bab 3", q: "Perubahan status wanita dalam hukum kewarisan setelah Al-Qur'an turun adalah...", opts: ["Dari subjek hukum menjadi objek hukum", "Dari objek hukum menjadi subjek hukum yang berhak menerima warisan", "Tetap tidak mendapat warisan", "Hanya mendapat wasiat"], ans: 1, exp: "Sebelum Islam wanita dianggap objek hukum; setelah Al-Qur'an turun wanita menjadi subjek hukum." },
+  { bab: "Bab 3", q: "Tiga rukun waris dalam fikih mawaris terdiri atas...", opts: ["Saksi, wali, dan penghulu", "Muwarrits (pewaris), Warits (ahli waris), dan Mauruts (harta warisan)", "Utang, wasiat, dan zakat", "Suami, istri, dan anak"], ans: 1, exp: "Tiga rukun waris adalah pewaris (muwarrits), ahli waris (warits), dan harta warisan (mauruts)." },
+  { bab: "Bab 3", q: "Status anak di luar nikah dalam kewarisan terhadap ayah biologisnya adalah...", opts: ["Menjadi ahli waris nasab utama", "Bukan ahli waris nasab karena tidak didahului perkawinan sah, namun bisa mendapat bagian lewat wasiat wajibah", "Mendapat 2/3 harta peninggalan", "Menjadi asabah"], ans: 1, exp: "Anak di luar nikah tidak menjadi ahli waris nasab dari ayah biologisnya, tetapi dilindungi lewat wasiat wajibah." },
+  { bab: "Bab 3", q: "Berikut ini yang merupakan 3 penghalang waris (mawani' al-irts) adalah...", opts: ["Kemiskinan, usia muda, dan jarak jauh", "Pembunuhan/fitnah berat (al-qatlu), perbedaan agama (ikhtilaf ad-din), dan perbudakan (ar-riqq)", "Perceraian, utang, dan wasiat", "Anak angkat, anak tiri, dan cucu"], ans: 1, exp: "Tiga penghalang waris adalah pembunuhan (al-qatlu), perbedaan agama (ikhtilaf ad-din), dan perbudakan (ar-riqq)." },
+  { bab: "Bab 3", q: "Batas maksimal harta yang boleh diwasiatkan pewaris adalah...", opts: ["1/2 dari harta kotor", "1/3 dari total harta bersih", "1/4 dari harta bersama", "Seluruh harta"], ans: 1, exp: "Wasiat maksimal 1/3 dari total harta bersih dan tidak boleh diberikan kepada ahli waris kecuali semua ahli waris lain rela." },
+  { bab: "Bab 3", q: "Pihak-pihak yang berhak mendapatkan bagian melalui Wasiat Wajibah meliputi...", opts: ["Hanya saudara kandung", "Anak angkat, orang tua angkat, anak tiri, cucu terhalang, anak luar nikah, dan anak berbeda agama", "Tetangga dekat saja", "Pembunuh pewaris"], ans: 1, exp: "Wasiat wajibah diberikan kepada anak angkat, ortu angkat, anak tiri, cucu terhalang, anak di luar nikah, dan anak beda agama." },
+  { bab: "Bab 3", q: "Ahli waris yang berhak menghabiskan sisa harta setelah bagian ahli waris pokok (ashabul furudh) dibagikan disebut...", opts: ["Dzawil Arham", "Asabah", "Muwarrits", "Mahjub"], ans: 1, exp: "Asabah adalah ahli waris yang menghabiskan sisa harta warisan." },
+  { bab: "Bab 3", q: "Dalam 'hukum sukarela' pembagian waris secara damai, langkah pertama yang wajib dilakukan adalah...", opts: ["Langsung membagi sama rata tanpa menghitung", "Mengetahui porsi hak mutlak masing-masing ahli waris terlebih dahulu, baru dimusyawarahkan kerelaannya", "Menjual semua aset ke pihak luar", "Menyerahkan ke ketua adat"], ans: 1, exp: "Setiap ahli waris harus tahu dulu bagian pastinya menurut syariat sebelum merelakannya secara sukarela." },
+  { bab: "Bab 3", q: "Salah satu hikmah pembagian warisan dalam Islam adalah...", opts: ["Menumpuk kekayaan pada satu orang", "Memberikan kepastian hak, keadilan proporsional, dan mencegah sengketa keluarga", "Menghapus kewajiban bayar utang", "Membatasi hak perempuan"], ans: 1, exp: "Hikmah waris: kepastian hak, keadilan proporsional, perlindungan pihak rentan, mencegah sengketa, menertibkan kewajiban, dan menjaga sirkulasi harta." },
+
+  // BAB 4 (10 Soal)
+  { bab: "Bab 4", q: "Payung hukum utama yang mengatur Pemerintahan Aceh dan pelaksanaan Syariat Islam secara kaffah adalah...", opts: ["UU No. 1 Tahun 1974", "UU No. 11 Tahun 2006 (UUPA)", "UU No. 23 Tahun 2014", "PP No. 9 Tahun 1975"], ans: 1, exp: "UU No. 11 Tahun 2006 tentang Pemerintahan Aceh (UUPA) merupakan payung hukum utama Syariat Islam di Aceh." },
+  { bab: "Bab 4", q: "Selain UUPA, undang-undang tentang Penyelenggaraan Keistimewaan Provinsi Daerah Istimewa Aceh adalah...", opts: ["UU No. 44 Tahun 1999", "UU No. 12 Tahun 2011", "UU No. 3 Tahun 2006", "UU No. 20 Tahun 2003"], ans: 0, exp: "UU No. 44 Tahun 1999 mengatur keistimewaan Aceh di bidang agama, adat, pendidikan, dan peran ulama." },
+  { bab: "Bab 4", q: "Dalam sistem hukum nasional, kedudukan Qanun Aceh adalah setingkat...", opts: ["Undang-Undang", "Peraturan Daerah (Perda) Provinsi yang bersifat lex specialis", "Peraturan Pemerintah", "Keputusan Presiden"], ans: 1, exp: "Qanun setingkat Perda Provinsi namun memiliki sifat kekhususan (lex specialis)." },
+  { bab: "Bab 4", q: "Lembaga yang berwenang melakukan pengujian (judicial review) terhadap Qanun Aceh adalah...", opts: ["Kementerian Dalam Negeri", "Mahkamah Agung (MA)", "DPR RI", "Bupati/Wali Kota"], ans: 1, exp: "Pengujian Qanun Aceh dilakukan langsung oleh Mahkamah Agung (MA)." },
+  { bab: "Bab 4", q: "Lembaga peradilan khusus di Aceh yang merupakan pengembangan dari Pengadilan Agama adalah...", opts: ["Mahkamah Konstitusi Aceh", "Mahkamah Syar'iyah", "Majelis Adat Aceh", "Wilayatul Hisbah"], ans: 1, exp: "Mahkamah Syar'iyah adalah lembaga peradilan khusus di Aceh." },
+  { bab: "Bab 4", q: "Kewenangan Mahkamah Syar'iyah yang membedakannya dari Pengadilan Agama di provinsi lain adalah kewenangan di bidang...", opts: ["Perkawinan", "Kewarisan (Mawaris)", "Jinayah (Hukum Pidana Islam)", "Wakaf"], ans: 2, exp: "Selain perdata Islam (nikah, waris, muamalah), Mahkamah Syar'iyah berwenang mengadili perkara Jinayah." },
+  { bab: "Bab 4", q: "Lembaga independen di Aceh yang menjadi mitra sejajar Pemerintah Aceh dalam memberikan fatwa adalah...", opts: ["Wilayatul Hisbah (WH)", "Majelis Permusyawaratan Ulama (MPU)", "Dinas Syariat Islam (DSI)", "Baitul Mal"], ans: 1, exp: "MPU adalah mitra sejajar Pemerintah Aceh yang memberikan fatwa dan pertimbangan kebijakan daerah." },
+  { bab: "Bab 4", q: "Polisi Syariat di Aceh yang bertugas mengawasi dan membina pelaksanaan Qanun Syariat Islam adalah...", opts: ["Wilayatul Hisbah (WH)", "MPU", "Mahkamah Syar'iyah", "Kejaksaan Tinggi"], ans: 0, exp: "Wilayatul Hisbah (WH) bertugas melakukan sosialisasi, pengawasan, dan pembinaan pelaksanaan Qanun." },
+  { bab: "Bab 4", q: "Qanun Aceh yang mengatur hukum materiel tindak pidana Islam (khamar, maisir, khalwat, zina) adalah...", opts: ["Qanun No. 11 Tahun 2002", "Qanun Aceh No. 6 Tahun 2014 (Qanun Jinayat)", "Qanun Aceh No. 7 Tahun 2013", "Qanun Aceh No. 2 Tahun 2009"], ans: 1, exp: "Qanun Aceh No. 6 Tahun 2014 mengatur hukum Jinayat, sedangkan Qanun No. 7/2013 mengatur Hukum Acara Jinayat." },
+  { bab: "Bab 4", q: "Perangkat daerah di Aceh yang bertugas merumuskan kebijakan teknis dan pembinaan pelaksanaan Syariat Islam adalah...", opts: ["Dinas Syariat Islam (DSI)", "Mahkamah Syar'iyah", "Wilayatul Hisbah", "Bappeda"], ans: 0, exp: "Dinas Syariat Islam (DSI) adalah perangkat daerah pelaksana kebijakan teknis Syariat Islam." }
+];
+
+/* 16 SOAL URAIAN DESKRIPTIF-ANALITIS (POLA: DEFINISI -> DASAR HUKUM/SYARAT -> ANALISIS KASUS) */
+const URAIAN_BANK = [
+  {
+    id: "u1", bab: "Bab 1 • Sumber Hukum Islam",
+    q: "Jelaskan kedudukan Al-Qur'an sebagai sumber hukum tertinggi dalam Islam dan analisis mengapa keberadaan Sunnah/Hadis mutlak diperlukan untuk mengamalkan ayat-ayat Al-Qur'an!",
+    definisi: "Al-Qur'an adalah kalam Allah SWT yang diturunkan kepada Nabi Muhammad SAW melalui Malaikat Jibril pada bulan Ramadan, tertulis dalam mushaf, diriwayatkan secara mutawatir, dan membacanya bernilai ibadah.",
+    dasar: "Al-Qur'an merupakan sumber hukum utama dan tertinggi yang tidak diperdebatkan kebenarannya. Ia mengatur kehidupan secara spesifik (seperti mawaris) dan secara umum/global (mujmal). Sunnah memiliki 3 fungsi: Bayan at-Taqrir (memperkuat), Bayan at-Tafsir (merinci ayat mujmal), dan Bayan at-Tasyri' (menetapkan hukum baru).",
+    analisis: "Contoh kasus: Al-Qur'an memerintahkan kewajiban salat dan zakat secara global (mujmal) tanpa merinci jumlah rakaat atau nisab hartanya. Tanpa Bayan at-Tafsir dari Sunnah Nabi SAW, umat Islam tidak dapat mempraktikkan ibadah tersebut secara seragam dan benar."
+  },
+  {
+    id: "u2", bab: "Bab 1 • Sumber Hukum Islam",
+    q: "Uraikan tiga karakteristik ayat Al-Qur'an dan hubungkan dengan lima tujuan pokok syariat Islam (Maqashid Syariah) dalam menjawab persoalan hukum kontemporer!",
+    definisi: "Maqashid Syariah adalah tujuan hakiki ditetapkannya hukum Islam untuk mewujudkan kemaslahatan umat manusia di dunia dan akhirat.",
+    dasar: "Tiga karakteristik ayat Al-Qur'an: (1) Universal dan fleksibel lintas ruang-waktu, (2) Banyak bersifat mujmal (global), (3) Memperhatikan kemampuan manusia ('adamul haraj). Lima pokok Maqashid Syariah: Hifzh ad-Din (agama), Hifzh an-Nafs (jiwa), Hifzh al-'Aql (akal), Hifzh an-Nasl (keturunan), dan Hifzh al-Mal (harta).",
+    analisis: "Contoh kasus: Dalam transaksi keuangan digital modern yang tidak disebut eksplisit di Al-Qur'an, sifat universal-fleksibel Al-Qur'an dipadukan dengan prinsip Hifzh al-Mal (melindungi harta dari riba dan penipuan) memungkinkan ulama menetapkan hukum transaksi syariah yang sah dan tidak menyulitkan umat."
+  },
+  {
+    id: "u3", bab: "Bab 1 • Sumber Hukum Islam",
+    q: "Bandingkan cara Al-Qur'an mengatur hukum secara spesifik dengan pengaturan secara umum, lalu jelaskan mengapa hukum waris (mawaris) diatur secara terperinci!",
+    definisi: "Pengaturan spesifik adalah ketentuan hukum yang batas, kadar, dan rukunnya telah ditetapkan secara rinci dalam nash Al-Qur'an, sedangkan pengaturan umum adalah prinsip dasar moral/sosial yang terbuka bagi penjabaran.",
+    dasar: "Al-Qur'an menempatkan hukum waris dalam kategori pengaturan spesifik dengan menetapkan porsi pasti (1/2, 1/4, 1/8, 2/3, 1/3, 1/6) demi menjaga keadilan dan Maqashid Syariah khususnya Hifzh al-Mal (harta) dan Hifzh an-Nasl (keturunan).",
+    analisis: "Contoh kasus: Harta benda sangat rentan memicu keserakahan dan perpecahan antarsaudara setelah pewaris wafat. Dengan mengatur bagian waris secara spesifik di Al-Qur'an, ruang manipulasi oleh pihak yang lebih kuat dapat ditutup sehingga hak pihak rentan (seperti perempuan dan anak) terlindungi."
+  },
+  {
+    id: "u4", bab: "Bab 2 • Hukum Perkawinan",
+    q: "Jelaskan pengertian perkawinan secara etimologis, menurut Islam, dan menurut Pasal 1 UU No. 1 Tahun 1974 beserta pandangan K. Wantjik Saleh!",
+    definisi: "Secara etimologis, perkawinan berasal dari kata Zawwaja (pasangan/belahan jiwa) dan Nakaha (menghimpun dua insan menjadi suami-istri untuk saling melengkapi kekurangan). Dalam Islam, nikah adalah mitsaqan ghalizhan (perjanjian kokoh) yang menghalalkan hubungan intim tanpa paksaan.",
+    dasar: "UU No. 1 Tahun 1974 Pasal 1 menyatakan perkawinan ialah ikatan lahir dan batin antara seorang pria dengan seorang wanita sebagai suami istri dengan tujuan membentuk keluarga yang bahagia dan kekal berdasarkan Ketuhanan YME. Menurut K. Wantjik Saleh, perkawinan bukan sekadar ikatan lahir atau batin saja, melainkan perpaduan keduanya.",
+    analisis: "Contoh kasus: Pernikahan yang hanya sah secara lahiriah (administrasi/pesta) tetapi kehilangan ikatan batin (kasih sayang) akan rapuh. Sebaliknya, hubungan batin tanpa ikatan lahiriah yang sah menurut agama dan negara tidak melegalkan hubungan suami-istri dan merugikan status hukum anak."
+  },
+  {
+    id: "u5", bab: "Bab 2 • Hukum Perkawinan",
+    q: "Uraikan konsep Sakinah, Mawaddah, dan Warahmah serta enam prinsip pernikahan dalam membangun ketahanan keluarga!",
+    definisi: "Sakinah adalah ketenangan dan kestabilan jiwa; Mawaddah adalah cinta tulus dan dorongan kuat membahagiakan pasangan; Warahmah adalah kasih sayang, kelembutan hati, dan rahmat Allah dalam rumah tangga.",
+    dasar: "Enam prinsip pernikahan dalam Islam meliputi: (1) Berpasangan, (2) Janji kokoh, (3) Saling mencintai, (4) Saling menghormati, (5) Saling menjaga, dan (6) Saling ridha.",
+    analisis: "Contoh kasus: Ketika pasangan memasuki usia senja dan daya tarik fisik (mawaddah) mulai berkurang, prinsip saling menghormati, saling menjaga, serta nilai Warahmah (belas kasih dan kelembutan hati) menjaga keutuhan rumah tangga tetap harmonis hingga akhir hayat."
+  },
+  {
+    id: "u6", bab: "Bab 2 • Hukum Perkawinan",
+    q: "Analisis fenomena penurunan angka pernikahan di Indonesia sebesar 30% sejak 2019 ditinjau dari data statistik dan empat faktor penyebab utamanya!",
+    definisi: "Penurunan angka pernikahan adalah tren menyusutnya jumlah pencatatan nikah nasional sekitar 30% sejak 2019, yaitu dari rata-rata 2,1 juta pernikahan/tahun (2014–2018) menjadi 1,47 juta pernikahan/tahun (2020–2025).",
+    dasar: "Empat faktor penyebab: (1) Faktor regulasi kenaikan batas usia nikah perempuan menjadi 19 tahun dengan izin orang tua dan di atas 21 tahun tanpa izin orang tua; (2) Pendidikan tinggi dan kemandirian karier perempuan; (3) Tekanan finansial dan sulitnya lapangan kerja; (4) Pergeseran paradigma gaya hidup (eksposur perceraian artis, istilah negatif seperti baby blues/mokondo) serta budaya pernikahan konsumtif (mahar dan pesta mahal).",
+    analisis: "Contoh kasus: Banyak lulusan muda menunda menikah bukan karena menolak syariat, melainkan karena tuntutan biaya pesta adat/mahar yang tinggi tidak sebanding dengan penghasilan awal kerja, ditambah ketakutan psikologis akibat viralnya kasus perceraian di media sosial."
+  },
+  {
+    id: "u7", bab: "Bab 2 • Hukum Perkawinan",
+    q: "Mengapa perzinaan dilarang keras sebagai pelampiasan sebelum menikah, dan jelaskan dua solusi preventif yang diajarkan Islam!",
+    definisi: "Zina adalah hubungan seksual di luar ikatan perkawinan yang sah secara syariat dan hukum, yang merusak kehormatan diri, tatanan keluarga, serta garis keturunan (nasab).",
+    dasar: "Dalam Maqashid Syariah, larangan zina bertujuan menjaga keturunan (Hifzh an-Nasl). Agama memberikan dua rekomendasi preventif bagi yang belum mampu menikah: (1) Berpuasa untuk mengendalikan dorongan syahwat, dan (2) Menjaga pandangan (ghadhdhul bashar) dari hal yang memicu syahwat.",
+    analisis: "Contoh kasus: Pemuda yang menunda pernikahan karena faktor ekonomi rentan terjerumus pergaulan bebas jika membiarkan konsumsi konten negatif. Dengan rutin berpuasa sunah dan menjaga pandangan serta lingkungan pergaulan, syahwat dapat dikendalikan hingga siap menikah secara sah."
+  },
+  {
+    id: "u8", bab: "Bab 3 • Hukum Kewarisan",
+    q: "Bedakan secara tegas antara harta peninggalan (tirkah), harta warisan, harta bersama, dan harta bawaan, serta jelaskan urutan penyelesaian harta sebelum dibagikan!",
+    definisi: "Harta peninggalan (tirkah) adalah harta kotor keseluruhan saat pewaris wafat, sedangkan harta warisan adalah harta bersih siap bagi. Harta bersama diperoleh selama perkawinan, sedangkan harta bawaan dimiliki masing-masing sebelum menikah.",
+    dasar: "Urutan penyelesaian: (1) Pisahkan harta bawaan & bagi dua harta bersama (hak pasangan hidup), (2) Biaya pengurusan jenazah (tajhiz), (3) Lunasi seluruh utang pewaris, (4) Tunaikan wasiat (maksimal 1/3), (5) Bagikan kepada Ashabul Furudh, (6) Sisanya untuk Asabah.",
+    analisis: "Contoh kasus: Jika seorang suami wafat meninggalkan Rp300 juta harta bersama dan utang Rp20 juta, harta tersebut tidak langsung dibagi waris seluruhnya. Hak istri atas 1/2 harta bersama (Rp150 juta) dipisahkan lebih dulu, barulah sisanya dikurangi biaya jenazah, utang, dan wasiat."
+  },
+  {
+    id: "u9", bab: "Bab 3 • Hukum Kewarisan",
+    q: "Analisis kedudukan anak di luar nikah dalam hukum kewarisan Islam klasik dan solusi hukumnya di Indonesia melalui instrumen Wasiat Wajibah!",
+    definisi: "Anak di luar nikah adalah anak yang lahir tanpa didahului oleh ikatan perkawinan yang sah menurut ketentuan agama dan peraturan perundang-undangan.",
+    dasar: "Syarat ahli waris nasab adalah hubungan darah yang didasari perkawinan sah; sehingga anak di luar nikah tidak menjadi ahli waris nasab dari ayah biologisnya. Namun dalam hukum Islam di Indonesia, jika terbukti memiliki hubungan darah/tanggung jawab dengan ayahnya, anak tersebut berhak memperoleh bagian harta melalui Wasiat Wajibah (bersama anak angkat, ortu angkat, anak tiri, cucu terhalang, dan anak beda agama).",
+    analisis: "Contoh kasus: Seorang ayah biologis wafat meninggalkan anak di luar nikah yang secara ilmiah/hukum terbukti darah dagingnya. Meski statusnya bukan ahli waris nasab, pengadilan menetapkan Wasiat Wajibah (maksimal 1/3 harta) agar masa depan dan hak hidup anak tersebut tetap terlindungi."
+  },
+  {
+    id: "u10", bab: "Bab 3 • Hukum Kewarisan",
+    q: "Sebutkan tiga penghalang kewarisan (mawani' al-irts) beserta contoh bentuk perbuatannya, dan jelaskan mengapa hal tersebut menggugurkan hak waris!",
+    definisi: "Penghalang waris (mawani' al-irts) adalah kondisi atau perbuatan tertentu yang menyebabkan seseorang yang sebenarnya memiliki hubungan darah/perkawinan menjadi gugur haknya untuk menerima warisan.",
+    dasar: "Tiga penghalang waris: (1) Pembunuhan (al-qatlu), meliputi membunuh, mencoba membunuh, menganiaya berat, atau memfitnah pewaris; (2) Perbedaan agama (ikhtilaf ad-din) antara pewaris dan ahli waris; (3) Perbudakan (ar-riqq).",
+    analisis: "Contoh kasus: Seorang anak yang terbukti menganiaya berat atau memfitnah ayahnya hingga terancam hukuman berat otomatis gugur hak warisnya berdasarkan kaidah pencegahan kejahatan (siapa yang mempercepat sesuatu sebelum waktunya dengan cara haram, ia dihukum tidak mendapatkannya)."
+  },
+  {
+    id: "u11", bab: "Bab 3 • Hukum Kewarisan",
+    q: "Jelaskan ketentuan wasiat biasa, perbedaan ahli waris pokok dengan Asabah, serta syarat sah pembagian warisan secara damai (hukum sukarela)!",
+    definisi: "Wasiat adalah pesan pewaris untuk memberikan sebagian hartanya setelah ia wafat. Asabah adalah ahli waris yang menghabiskan sisa harta setelah bagian ahli waris pokok (Ashabul Furudh) dibagikan.",
+    dasar: "Wasiat biasa maksimal 1/3 dari total harta bersih, hanya diberikan kepada pihak yang dituliskan, dan tidak boleh diberikan kepada ahli waris kecuali disetujui secara rela oleh seluruh ahli waris lain. Pada hukum sukarela, porsi hak mutlak tiap ahli waris wajib dihitung terlebih dahulu sebelum dimusyawarahkan kerelaan pembagiannya.",
+    analisis: "Contoh kasus: Sebuah keluarga ingin membagi warisan sama rata antara anak laki-laki dan perempuan. Hal itu sah secara hukum sukarela hanya jika porsi syariat masing-masing sudah dihitung dan dijelaskan di awal, lalu anak laki-laki dengan sadar dan tanpa paksaan merelakan sebagian haknya untuk saudarinya."
+  },
+  {
+    id: "u12", bab: "Bab 3 • Hukum Kewarisan",
+    q: "Uraikan perubahan status wanita dalam hukum waris sebelum dan sesudah turunnya Al-Qur'an, lalu hubungkan dengan enam hikmah pembagian warisan!",
+    definisi: "Subjek hukum adalah pihak yang diakui secara sah sebagai pemegang hak dan kewajiban dalam hukum, sedangkan objek hukum adalah sesuatu yang dikuasai atau diperlakukan sebagai barang.",
+    dasar: "Sebelum Al-Qur'an turun (masa Jahiliyah), wanita diperlakukan sebagai objek hukum (tidak mendapat warisan bahkan bisa diwariskan). Setelah Al-Qur'an turun, wanita diangkat menjadi subjek hukum yang berhak menerima warisan. Enam hikmah waris: kepastian hak, keadilan proporsional, perlindungan pihak rentan, mencegah sengketa, menertibkan kewajiban, dan menjaga sirkulasi harta.",
+    analisis: "Contoh kasus: Pemberian hak waris bagi anak perempuan dan istri memastikan mereka memiliki jaminan ekonomi mandiri ketika ayah atau suami wafat, sehingga terwujud perlindungan bagi pihak rentan dan keadilan proporsional."
+  },
+  {
+    id: "u13", bab: "Bab 4 • Qanun Aceh",
+    q: "Jelaskan landasan konstitusional dan yuridis berlakunya Qanun Syariat Islam di Aceh serta kedudukannya dalam hierarki peraturan perundang-undangan nasional!",
+    definisi: "Qanun Aceh adalah peraturan perundang-undangan sejenis Peraturan Daerah (Perda) Provinsi yang mengatur penyelenggaraan pemerintahan dan kehidupan masyarakat Aceh sebagai wujud pelaksanaan keistimewaan dan otonomi khusus.",
+    dasar: "Tiga landasan hukum: (1) Pasal 18B ayat (1) UUD 1945 tentang pengakuan satuan pemerintahan daerah bersifat khusus/istimewa; (2) UU No. 44 Tahun 1999 tentang Penyelenggaraan Keistimewaan Aceh; (3) UU No. 11 Tahun 2006 (UUPA). Qanun berkedudukan setingkat Perda Provinsi yang bersifat lex specialis dan diuji langsung oleh Mahkamah Agung.",
+    analisis: "Contoh kasus: Ketika sebuah Qanun Syariat Islam mengatur sanksi pidana khusus ('uqubat cambuk) yang berbeda dari KUHP nasional, aturan tersebut tetap sah berlaku di Aceh karena dilindungi asas lex specialis berdasarkan amanat UUPA dan Pasal 18B UUD 1945."
+  },
+  {
+    id: "u14", bab: "Bab 4 • Qanun Aceh",
+    q: "Bandingkan peran empat lembaga pelaksana Syariat Islam di Aceh (Mahkamah Syar'iyah, MPU, Wilayatul Hisbah, dan Dinas Syariat Islam)!",
+    definisi: "Keempat lembaga tersebut merupakan pilar kelembagaan yang menjalankan fungsi yudikatif, fatwa/pertimbangan, pengawasan lapangan, dan kebijakan teknis Syariat Islam di Aceh.",
+    dasar: "(1) Mahkamah Syar'iyah: lembaga peradilan khusus pemutus perkara Ahwal al-Syakhshiyah, Muamalah, dan Jinayah; (2) MPU: mitra sejajar Pemerintah Aceh pemberi fatwa dan pertimbangan kebijakan; (3) Wilayatul Hisbah (WH): polisi syariat pengawas dan pembina pelaksanaan Qanun; (4) Dinas Syariat Islam (DSI): perangkat daerah perumus kebijakan teknis dan pembinaan syariat.",
+    analisis: "Contoh kasus: Dalam penegakan Qanun Jinayat, DSI menyusun program pembinaan masyarakat, MPU mengeluarkan fatwa keagamaan, WH melakukan pengawasan dan penertiban di lapangan, sedangkan Mahkamah Syar'iyah yang berwenang mengadili dan menjatuhkan putusan hukumnya."
+  },
+  {
+    id: "u15", bab: "Bab 4 • Qanun Aceh",
+    q: "Analisis perbedaan kewenangan Mahkamah Syar'iyah di Aceh dibandingkan Pengadilan Agama di provinsi lain, khususnya keterkaitannya dengan Munakahat dan Mawaris!",
+    definisi: "Mahkamah Syar'iyah adalah badan peradilan syariat Islam di Provinsi Aceh yang merupakan pengembangan dari Pengadilan Agama berdasarkan amanat UU No. 11 Tahun 2006 (UUPA).",
+    dasar: "Pengadilan Agama di provinsi lain hanya berwenang memeriksa perkara perdata Islam (perkawinan/munakahat, waris/mawaris, wakaf, ekonomi syariah). Sebaliknya, Mahkamah Syar'iyah memiliki kewenangan lebih luas meliputi Ahwal al-Syakhshiyah, Muamalah, dan Jinayah (pidana Islam berdasarkan Qanun No. 6 Tahun 2014).",
+    analisis: "Contoh kasus: Di Aceh, perkara sengketa waris (mawaris), perceraian (munakahat), hingga tindak pidana pelanggaran kesusilaan (seperti zina atau khalwat yang merusak keutuhan keluarga dan nasab) ditangani dalam satu atap sistem peradilan Mahkamah Syar'iyah yang selaras dengan adat dan syariat masyarakat Aceh."
+  },
+  {
+    id: "u16", bab: "Bab 4 • Qanun Aceh",
+    q: "Jelaskan ruang lingkup Qanun Aceh No. 6 Tahun 2014 (Qanun Jinayat) dan analisis bagaimana penerapan Qanun ini mendukung terwujudnya Maqashid Syariah!",
+    definisi: "Qanun Aceh No. 6 Tahun 2014 tentang Hukum Jinayat adalah regulasi yang mengatur perbuatan yang dilarang syariat (jarimah) beserta ancaman hukumannya ('uqubat) di Provinsi Aceh, dengan hukum acara yang diatur dalam Qanun No. 7 Tahun 2013.",
+    dasar: "Ruang lingkup jarimah dalam Qanun Jinayat meliputi khamar (minuman keras), maisir (perjudian), khalwat, ikhtilath, zina, pelecehan seksual, pemerkosaan, qadzaf (menuduh zina), liwath, dan musahaqah dengan sanksi 'uqubat cambuk, denda, atau penjara.",
+    analisis: "Contoh kasus: Larangan khamar dan maisir secara langsung melindungi akal (Hifzh al-'Aql) dan harta keluarga (Hifzh al-Mal) dari kebangkrutan, sedangkan larangan khalwat, zina, dan pelecehan seksual melindungi kehormatan serta garis keturunan (Hifzh an-Nasl)."
+  }
+];
+
+/* ==========================================================================
+   STATE MANAGEMENT (LOCALSTORAGE)
+   ========================================================================== */
+const STORAGE_KEY = "pai_uas_aceh_v1";
+let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+  theme: "dark",
+  sound: false,
+  uasDate: "",
+  readMateri: [],
+  bookmarks: [],
+  masteredFC: [],
+  quizBestScore: 0,
+  doneUraian: []
+};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  updateAllProgress();
+}
+
+/* ==========================================================================
+   WEB AUDIO API (SOFT CLICK SOUND - NO AUTOPLAY)
+   ========================================================================== */
+let audioCtx = null;
+function playClickSound(freq = 520, duration = 0.045) {
+  if (!appState.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  appState.sound = !appState.sound;
+  document.getElementById("soundToggleBtn").innerText = appState.sound ? "🔊" : "🔇";
+  if (appState.sound) playClickSound(660, 0.07);
+  saveState();
+}
+
+/* ==========================================================================
+   THEME & STARS INITIALIZATION
+   ========================================================================== */
+function toggleTheme() {
+  appState.theme = appState.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  playClickSound(580);
+  saveState();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", appState.theme);
+  document.getElementById("themeToggleBtn").innerText = appState.theme === "dark" ? "☀️" : "🌙";
+  document.getElementById("soundToggleBtn").innerText = appState.sound ? "🔊" : "🔇";
+}
+
+function generateStars() {
+  const layer = document.getElementById("starsLayer");
+  for (let i = 0; i < 42; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    const size = (Math.random() * 2.4 + 1).toFixed(1) + "px";
+    s.style.width = size;
+    s.style.height = size;
+    s.style.top = (Math.random() * 75).toFixed(1) + "%";
+    s.style.left = (Math.random() * 100).toFixed(1) + "%";
+    s.style.setProperty("--dur", (Math.random() * 3 + 2).toFixed(1) + "s");
+    s.style.setProperty("--delay", (Math.random() * 3).toFixed(1) + "s");
+    layer.appendChild(s);
+  }
+}
+
+/* ==========================================================================
+   NAVIGATION & PROGRESS
+   ========================================================================== */
+function goTab(tabId) {
+  playClickSound(480);
+  document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + tabId).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabId);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function saveUasDate() {
+  appState.uasDate = document.getElementById("uasDateInput").value;
+  saveState();
+  renderCountdown();
+}
+
+function renderCountdown() {
+  const input = document.getElementById("uasDateInput");
+  const label = document.getElementById("uasCountdownText");
+  if (appState.uasDate) {
+    input.value = appState.uasDate;
+    const target = new Date(appState.uasDate + "T08:00:00");
+    const now = new Date();
+    const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    if (diffDays > 0) label.innerText = `H-${diffDays} Menuju Ujian UAS PAI`;
+    else if (diffDays === 0) label.innerText = "🔥 HARI INI UJIAN UAS PAI! Bismillah!";
+    else label.innerText = "Fokus Uraian Deskriptif-Analitis";
+  }
+}
+
+function updateAllProgress() {
+  const babs = [
+    { id: "1", icon: "📜", name: "Bab 1: Sumber Hukum Islam" },
+    { id: "2", icon: "💍", name: "Bab 2: Hukum Perkawinan" },
+    { id: "3", icon: "⚖️", name: "Bab 3: Hukum Kewarisan" },
+    { id: "4", icon: "🕌", name: "Bab 4: Qanun Aceh" }
+  ];
+  const grid = document.getElementById("babProgressGrid");
+  grid.innerHTML = "";
+  let totalPctSum = 0;
+
+  babs.forEach(b => {
+    const babMateri = MATERI_ITEMS.filter(m => m.bab === b.id);
+    const readCount = babMateri.filter(m => appState.readMateri.includes(m.id)).length;
+    const pct = Math.round((readCount / babMateri.length) * 100);
+    totalPctSum += pct;
+
+    grid.innerHTML += `
+      <div class="bab-card" onclick="goTab('materi'); filterMateriBabById('${b.id}')">
+        <div class="bab-header">
+          <div class="bab-icon">${b.icon}</div>
+          <span style="font-size:0.82rem; font-weight:800; color:var(--gold);">${pct}%</span>
+        </div>
+        <div style="font-size:0.9rem; font-weight:800;">${b.name}</div>
+        <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">${readCount}/${babMateri.length} sub-bab dipelajari</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  });
+
+  const avgPct = Math.round(totalPctSum / babs.length);
+  document.getElementById("totalProgressLabel").innerText = `Total Materi: ${avgPct}%`;
+  renderBookmarks();
+}
+
+function renderBookmarks() {
+  const box = document.getElementById("bookmarkList");
+  if (!appState.bookmarks.length) {
+    box.innerHTML = 'Belum ada poin yang ditandai. Klik tombol "🔖 Tandai" pada ringkasan materi.';
+    return;
+  }
+  box.innerHTML = appState.bookmarks.map(id => {
+    const item = MATERI_ITEMS.find(m => m.id === id);
+    if (!item) return "";
+    return `<div style="padding:7px 0; border-bottom:1px dashed var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <span style="cursor:pointer;" onclick="goTab('materi')"><b>${item.title}</b> — ${item.summary}</span>
+      <button class="bookmark-btn saved" onclick="toggleBookmark('${item.id}')">Hapus</button>
+    </div>`;
+  }).join("");
+}
+
+/* ==========================================================================
+   2. RINGKASAN MATERI & BOOKMARK
+   ========================================================================== */
+let activeMateriBab = "all";
+function filterMateriBab(bab, btn) {
+  playClickSound(500);
+  activeMateriBab = bab;
+  document.querySelectorAll("#materiChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderMateri();
+}
+
+function filterMateriBabById(bab) {
+  activeMateriBab = bab;
+  const chips = document.querySelectorAll("#materiChips .chip");
+  chips.forEach((c, idx) => {
+    c.classList.toggle("active", (bab === "all" && idx === 0) || String(idx) === bab);
+  });
+  renderMateri();
+}
+
+function toggleMateriAccordion(id, el) {
+  playClickSound(520);
+  const card = el.closest(".acc-item");
+  card.classList.toggle("open");
+  if (!appState.readMateri.includes(id)) {
+    appState.readMateri.push(id);
+    saveState();
+  }
+}
+
+function toggleBookmark(id, event) {
+  if (event) event.stopPropagation();
+  playClickSound(640);
+  const idx = appState.bookmarks.indexOf(id);
+  if (idx > -1) appState.bookmarks.splice(idx, 1);
+  else appState.bookmarks.push(id);
+  saveState();
+  renderMateri();
+}
+
+function renderMateri() {
+  const q = document.getElementById("materiSearch").value.toLowerCase();
+  const container = document.getElementById("materiList");
+  const filtered = MATERI_ITEMS.filter(m => {
+    const okBab = activeMateriBab === "all" || m.bab === activeMateriBab;
+    const okText = m.title.toLowerCase().includes(q) || m.html.toLowerCase().includes(q);
+    return okBab && okText;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Kata kunci tidak ditemukan.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map((m, idx) => {
+    const isSaved = appState.bookmarks.includes(m.id);
+    const isRead = appState.readMateri.includes(m.id);
+    return `
+      <div class="acc-item ${idx === 0 ? "open" : ""}">
+        <div class="acc-head" onclick="toggleMateriAccordion('${m.id}', this)">
+          <div>
+            <div style="font-size:0.72rem; font-weight:800; color:var(--gold); text-transform:uppercase;">${m.babName} ${isRead ? "✅" : ""}</div>
+            <div style="font-size:0.98rem; font-weight:800; margin-top:2px;">${m.title}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleBookmark('${m.id}', event)">${isSaved ? "🔖 Ditandai" : "🔖 Tandai"}</button>
+            <span class="acc-arrow" style="transition:transform 0.2s;">▼</span>
+          </div>
+        </div>
+        <div class="acc-body">${m.html}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ==========================================================================
+   3. FLASHCARD INTERAKTIF
+   ========================================================================== */
+let fcList = [...FLASHCARDS_DATA];
+let fcPos = 0;
+
+function filterFC(mode, btn) {
+  playClickSound(500);
+  document.querySelectorAll("#view-flashcard .chip").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (mode === "unmastered") {
+    const rem = FLASHCARDS_DATA.filter(f => !appState.masteredFC.includes(f.id));
+    fcList = rem.length ? rem : [...FLASHCARDS_DATA];
+  } else {
+    fcList = [...FLASHCARDS_DATA];
+  }
+  fcPos = 0;
+  renderFC();
+}
+
+function shuffleFC() {
+  playClickSound(600);
+  for (let i = fcList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+  }
+  fcPos = 0;
+  renderFC();
+}
+
+function flipFlashcard() {
+  playClickSound(540);
+  document.getElementById("fcInner").classList.toggle("flipped");
+}
+
+function navFC(step) {
+  playClickSound(480);
+  document.getElementById("fcInner").classList.remove("flipped");
+  fcPos = (fcPos + step + fcList.length) % fcList.length;
+  setTimeout(renderFC, 120);
+}
+
+function markFC(mastered) {
+  const item = fcList[fcPos];
+  if (mastered) {
+    playClickSound(720, 0.08);
+    if (!appState.masteredFC.includes(item.id)) appState.masteredFC.push(item.id);
+  } else {
+    playClickSound(400, 0.08);
+    appState.masteredFC = appState.masteredFC.filter(id => id !== item.id);
+  }
+  saveState();
+  navFC(1);
+}
+
+function renderFC() {
+  const item = fcList[fcPos];
+  const isDone = appState.masteredFC.includes(item.id);
+  document.getElementById("fcStatsBadge").innerText = `Hafal: ${appState.masteredFC.length} / ${FLASHCARDS_DATA.length}`;
+  document.getElementById("fcBabTag").innerText = `${item.bab} ${isDone ? "• ✅ SUDAH HAFAL" : ""}`;
+  document.getElementById("fcArabic").innerText = item.ar;
+  document.getElementById("fcTerm").innerText = item.term;
+  document.getElementById("fcDef").innerText = item.def;
+  document.getElementById("fcProgressInfo").innerText = `Kartu ${fcPos + 1} dari ${fcList.length}`;
+}
+
+/* ==========================================================================
+   4. KUIS 42 SOAL ACAK + STAR CONFETTI
+   ========================================================================== */
+let quizDeck = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizLocked = false;
+
+function resetQuiz() {
+  playClickSound(560);
+  quizDeck = [...QUIZ_BANK].sort(() => Math.random() - 0.5);
+  quizIdx = 0;
+  quizScore = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  quizLocked = false;
+  const q = quizDeck[quizIdx];
+  document.getElementById("quizScoreBadge").innerText = `Skor: ${quizScore}`;
+  document.getElementById("quizNumLabel").innerText = `Soal ${quizIdx + 1} dari ${quizDeck.length}`;
+  document.getElementById("quizBabLabel").innerText = q.bab;
+  document.getElementById("quizQText").innerText = q.q;
+  document.getElementById("quizFeedback").style.display = "none";
+  document.getElementById("quizNextBtn").style.display = "none";
+
+  const optBox = document.getElementById("quizOptList");
+  optBox.innerHTML = q.opts.map((opt, idx) => `
+    <button class="quiz-opt" onclick="answerQuiz(${idx}, this)">${String.fromCharCode(65 + idx)}. ${opt}</button>
+  `).join("");
+}
+
+function answerQuiz(chosenIdx, btn) {
+  if (quizLocked) return;
+  quizLocked = true;
+  const q = quizDeck[quizIdx];
+  const allBtns = document.querySelectorAll(".quiz-opt");
+
+  if (chosenIdx === q.ans) {
+    btn.classList.add("correct");
+    quizScore += 10;
+    playClickSound(760, 0.09);
+  } else {
+    btn.classList.add("wrong");
+    allBtns[q.ans].classList.add("correct");
+    playClickSound(300, 0.1);
+  }
+
+  document.getElementById("quizScoreBadge").innerText = `Skor: ${quizScore}`;
+  const fb = document.getElementById("quizFeedback");
+  fb.innerHTML = `<b>Pembahasan:</b> ${q.exp}`;
+  fb.style.display = "block";
+
+  const nextBtn = document.getElementById("quizNextBtn");
+  nextBtn.innerText = quizIdx === quizDeck.length - 1 ? "🏆 Lihat Hasil Akhir" : "Soal Berikutnya ➡️";
+  nextBtn.style.display = "inline-flex";
+}
+
+function nextQuizQ() {
+  playClickSound(520);
+  if (quizIdx < quizDeck.length - 1) {
+    quizIdx++;
+    renderQuizQuestion();
+  } else {
+    const maxScore = quizDeck.length * 10;
+    const pct = Math.round((quizScore / maxScore) * 100);
+    if (pct >= 75) launchStarConfetti();
+    document.getElementById("quizQText").innerText = `Selesai! Skor Akhir Kamu: ${quizScore} / ${maxScore} (${pct}%)`;
+    document.getElementById("quizOptList").innerHTML = `<div class="gold-highlight">${pct >= 75 ? "🌟 MasyaAllah! Pemahamanmu sudah sangat siap untuk menghadapi UAS!" : "💪 Terus ulangi ringkasan materi dan flashcard untuk meningkatkan skormu!"}</div>`;
+    document.getElementById("quizFeedback").style.display = "none";
+    document.getElementById("quizNextBtn").style.display = "none";
+  }
+}
+
+/* Star Confetti Animation */
+function launchStarConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = Array.from({ length: 70 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 200,
+    size: Math.random() * 14 + 10,
+    speedY: Math.random() * 3 + 2,
+    speedX: (Math.random() - 0.5) * 2.5,
+    rot: Math.random() * 360,
+    char: Math.random() > 0.3 ? "★" : "✦",
+    color: Math.random() > 0.4 ? "#fde047" : "#10b981"
+  }));
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.speedY;
+      p.x += p.speedX;
+      p.rot += 3;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.font = `${p.size}px serif`;
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.char, 0, 0);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 160) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+
+/* ==========================================================================
+   5. LATIHAN URAIAN (16 SOAL) & MODE SIMULASI UAS (5 SOAL ACAK + TIMER)
+   ========================================================================== */
+let simulasiMode = false;
+let simTimerSec = 900; // 15 menit untuk 5 soal uraian
+let simTimerHandle = null;
+
+function renderUraianList(items) {
+  const box = document.getElementById("uraianContainer");
+  box.innerHTML = items.map((u, idx) => `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:0.75rem; font-weight:800; color:var(--gold); text-transform:uppercase;">Soal ${idx + 1} • ${u.bab}</span>
+      </div>
+      <div style="font-size:0.97rem; font-weight:700; line-height:1.5;">${u.q}</div>
+      <textarea class="essay-textarea" placeholder="Ketik jawaban uraianmu di sini (gunakan alur: Definisi → Dasar Hukum/Syarat → Analisis Contoh Kasus)..."></textarea>
+      <button class="btn btn-emerald" style="width:100%;" onclick="toggleFramework('${u.id}')">📋 Lihat Kerangka Jawaban</button>
+      <div class="framework-box" id="fw-${u.id}">
+        <div style="margin-bottom:8px;"><b style="color:var(--gold);">1. Definisi:</b> ${u.definisi}</div>
+        <div style="margin-bottom:8px;"><b style="color:var(--gold);">2. Dasar Hukum / Syarat:</b> ${u.dasar}</div>
+        <div><b style="color:var(--gold);">3. Analisis Contoh Kasus:</b> ${u.analisis}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleFramework(id) {
+  playClickSound(580);
+  document.getElementById("fw-" + id).classList.toggle("show");
+}
+
+function startSimulasiUAS() {
+  playClickSound(680, 0.08);
+  simulasiMode = true;
+  document.getElementById("simulasiBanner").style.display = "block";
+  const randomFive = [...URAIAN_BANK].sort(() => Math.random() - 0.5).slice(0, 5);
+  renderUraianList(randomFive);
+  clearInterval(simTimerHandle);
+  simTimerSec = 900;
+  updateSimTimerDisplay();
+  simTimerHandle = setInterval(tickSimTimer, 1000);
+  document.getElementById("simPauseBtn").innerText = "⏸️ Jeda";
+}
+
+function tickSimTimer() {
+  if (simTimerSec > 0) {
+    simTimerSec--;
+    updateSimTimerDisplay();
+  } else {
+    clearInterval(simTimerHandle);
+    simTimerHandle = null;
+    document.querySelectorAll(".framework-box").forEach(f => f.classList.add("show"));
+  }
+}
+
+function toggleSimTimer() {
+  playClickSound(500);
+  const btn = document.getElementById("simPauseBtn");
+  if (simTimerHandle) {
+    clearInterval(simTimerHandle);
+    simTimerHandle = null;
+    btn.innerText = "▶️ Lanjut";
+  } else {
+    simTimerHandle = setInterval(tickSimTimer, 1000);
+    btn.innerText = "⏸️ Jeda";
+  }
+}
+
+function updateSimTimerDisplay() {
+  const m = String(Math.floor(simTimerSec / 60)).padStart(2, "0");
+  const s = String(simTimerSec % 60).padStart(2, "0");
+  document.getElementById("simTimerText").innerText = `${m}:${s}`;
+}
+
+function exitSimulasi() {
+  playClickSound(440);
+  simulasiMode = false;
+  clearInterval(simTimerHandle);
+  simTimerHandle = null;
+  document.getElementById("simulasiBanner").style.display = "none";
+  renderUraianList(URAIAN_BANK);
+}
+
+/* ==========================================================================
+   6. KALKULATOR & STUDI KASUS WARIS
+   ========================================================================== */
+function formatRp(num) {
+  return "Rp " + Math.round(num).toLocaleString("id-ID");
+}
+
+function loadContohKasusWaris() {
+  playClickSound(550);
+  document.getElementById("wJenisHarta").value = "bersama";
+  document.getElementById("wTotalHarta").value = 400000000;
+  document.getElementById("wTajhiz").value = 10000000;
+  document.getElementById("wUtang").value = 30000000;
+  document.getElementById("wWasiat").value = 20000000;
+  document.getElementById("wPasangan").value = "istri";
+  document.getElementById("wAnakLk").value = 1;
+  document.getElementById("wAnakPr").value = 2;
+  hitungWaris();
+}
+
+function hitungWaris() {
+  playClickSound(640);
+  const jenis = document.getElementById("wJenisHarta").value;
+  const totalTirkah = Math.max(0, Number(document.getElementById("wTotalHarta").value) || 0);
+  const tajhiz = Math.max(0, Number(document.getElementById("wTajhiz").value) || 0);
+  const utang = Math.max(0, Number(document.getElementById("wUtang").value) || 0);
+  let wasiatInput = Math.max(0, Number(document.getElementById("wWasiat").value) || 0);
+  const pasangan = document.getElementById("wPasangan").value;
+  const anakLk = Math.max(0, parseInt(document.getElementById("wAnakLk").value) || 0);
+  const anakPr = Math.max(0, parseInt(document.getElementById("wAnakPr").value) || 0);
+  const adaAnak = (anakLk + anakPr) > 0;
+
+  // Langkah 1: Pisahkan Harta Bersama (50% hak pasangan hidup)
+  const hakHartaBersama = jenis === "bersama" ? totalTirkah * 0.5 : 0;
+  const hartaPewaris = totalTirkah - hakHartaBersama;
+
+  // Langkah 2 & 3: Tajhiz & Utang
+  const setelahUtang = Math.max(0, hartaPewaris - tajhiz - utang);
+
+  // Langkah 4: Wasiat maksimal 1/3 dari harta setelah utang
+  const batasWasiat = setelahUtang / 3;
+  const wasiatSah = Math.min(wasiatInput, batasWasiat);
+  const wasiatDipotong = wasiatInput > batasWasiat;
+  const hartaWarisBersih = Math.max(0, setelahUtang - wasiatSah);
+
+  // Langkah 5: Ashabul Furudh (Pasangan & Anak Pr jika tanpa Anak Lk)
+  let bagianPasangan = 0;
+  let ketPasangan = "Tidak ada";
+  if (pasangan === "istri") {
+    bagianPasangan = adaAnak ? hartaWarisBersih * (1 / 8) : hartaWarisBersih * (1 / 4);
+    ketPasangan = adaAnak ? "1/8 (karena ada anak)" : "1/4 (karena tidak ada anak)";
+  } else if (pasangan === "suami") {
+    bagianPasangan = adaAnak ? hartaWarisBersih * (1 / 4) : hartaWarisBersih * (1 / 2);
+    ketPasangan = adaAnak ? "1/4 (karena ada anak)" : "1/2 (karena tidak ada anak)";
+  }
+
+  let sisaSetelahPasangan = Math.max(0, hartaWarisBersih - bagianPasangan);
+  let bagianAnakLkTotal = 0;
+  let bagianAnakPrTotal = 0;
+  let ketAnak = "";
+
+  if (anakLk > 0) {
+    // Asabah bil Ghair (2:1)
+    const totalSaham = (anakLk * 2) + anakPr;
+    bagianAnakLkTotal = sisaSetelahPasangan * ((anakLk * 2) / totalSaham);
+    bagianAnakPrTotal = sisaSetelahPasangan * (anakPr / totalSaham);
+    ketAnak = `Asabah bil Ghair (rasio 2:1) menghabiskan sisa harta`;
+  } else if (anakPr > 0) {
+    if (anakPr === 1) {
+      bagianAnakPrTotal = hartaWarisBersih * 0.5;
+      ketAnak = "Ashabul Furudh: 1/2 (1 anak perempuan tunggal)";
+    } else {
+      bagianAnakPrTotal = hartaWarisBersih * (2 / 3);
+      ketAnak = `Ashabul Furudh: 2/3 dibagi ${anakPr} anak perempuan`;
+    }
+  }
+
+  const resCard = document.getElementById("warisResultCard");
+  resCard.style.display = "block";
+  resCard.innerHTML = `
+    <h3 style="color:var(--gold); font-size:1rem; margin-bottom:10px;">📑 Rincian Langkah Penyelesaian Mawaris</h3>
+    <div class="step-row"><span>1. Total Harta Peninggalan (Tirkah)</span><b>${formatRp(totalTirkah)}</b></div>
+    <div class="step-row"><span>2. Pemisahan Harta Bersama (50% Pasangan)</span><span>- ${formatRp(hakHartaBersama)}</span></div>
+    <div class="step-row"><span>3. Biaya Pengurusan Jenazah (Tajhiz)</span><span>- ${formatRp(tajhiz)}</span></div>
+    <div class="step-row"><span>4. Pelunasan Utang Pewaris</span><span>- ${formatRp(utang)}</span></div>
+    <div class="step-row"><span>5. Wasiat (Maks 1/3 = ${formatRp(batasWasiat)})</span><span>- ${formatRp(wasiatSah)}</span></div>
+    ${wasiatDipotong ? `<div style="font-size:0.78rem; color:#f59e0b; margin-top:4px;">⚠️ Wasiat melebihi batas syariat 1/3 sehingga otomatis disesuaikan menjadi ${formatRp(batasWasiat)}.</div>` : ""}
+    <div class="gold-highlight" style="display:flex; justify-content:space-between; font-weight:800;">
+      <span>HARTA WARISAN BERSIH SIAP BAGI</span>
+      <span>${formatRp(hartaWarisBersih)}</span>
+    </div>
+    <h4 style="font-size:0.86rem; color:var(--gold); margin:10px 0 6px;">6. Pembagian Ahli Waris (Ashabul Furudh & Asabah):</h4>
+    ${pasangan !== "tidak" ? `<div class="step-row"><span>Bagian ${pasangan === "istri" ? "Istri" : "Suami"} (${ketPasangan})</span><b>${formatRp(bagianPasangan)}</b></div>` : ""}
+    ${anakLk > 0 ? `<div class="step-row"><span>${anakLk} Anak Laki-laki (${formatRp(bagianAnakLkTotal / anakLk)} / orang)</span><b>${formatRp(bagianAnakLkTotal)}</b></div>` : ""}
+    ${anakPr > 0 ? `<div class="step-row"><span>${anakPr} Anak Perempuan (${formatRp(bagianAnakPrTotal / anakPr)} / orang)</span><b>${formatRp(bagianAnakPrTotal)}</b></div>` : ""}
+    ${adaAnak ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">Keterangan anak: ${ketAnak}.</div>` : ""}
+  `;
+}
+
+/* ==========================================================================
+   7. CHEAT SHEET FULLSCREEN
+   ========================================================================== */
+function openCheatSheet() {
+  playClickSound(620);
+  document.getElementById("cheatSheetOverlay").classList.add("active");
+}
+function closeCheatSheet() {
+  playClickSound(460);
+  document.getElementById("cheatSheetOverlay").classList.remove("active");
+}
+
+/* ==========================================================================
+   BOOT APP
+   ========================================================================== */
+applyTheme();
+generateStars();
+renderCountdown();
+updateAllProgress();
+renderMateri();
+renderFC();
+resetQuiz();
+renderUraianList(URAIAN_BANK);
+</script>
+</body>
+</html>
